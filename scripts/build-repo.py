@@ -45,6 +45,24 @@ COMPONENTS = "main"
 ARCHITECTURES = ["iphoneos-arm", "iphoneos-arm64"]
 DESCRIPTION = "RXTikTok tweak repository - rootful and rootless packages"
 ICON_URL = "https://rxtiktok.github.io/icons/RXLogo.jpg"
+DEPICTION_URL = "https://rxtiktok.github.io/repo.html"
+
+FEATURES = [
+    "Auto story downloads, browsing and export",
+    "Custom feed rules and filters",
+    "Feed layout controls, hide tabs and top bar items",
+    "Liquid Glass styling for iOS 26",
+    "Custom fonts, accent color and profile backgrounds",
+    "Always-on Picture in Picture",
+    "Playback speed up to 3x and audio-only mode",
+    "Save photos and videos with sound",
+    "Custom voice notes for comments and DMs",
+    "Inbox mark all as read",
+    "Anonymous story viewing",
+    "Region bypass and region changing",
+    "Ad, sticker and content blocking",
+    "Keep deleted messages and DM tools",
+]
 
 # Preferred field order in Packages (others are appended in control order).
 FIELD_ORDER = [
@@ -62,6 +80,7 @@ FIELD_ORDER = [
     "Replaces",
     "Provides",
     "Homepage",
+    "Depiction",
     "Icon",
     "Filename",
     "Size",
@@ -134,6 +153,20 @@ def read_control(deb: Path) -> dict[str, str]:
     return control_from_dpkg(deb) or control_from_archive(deb)
 
 
+def description_for(control: dict[str, str]) -> str:
+    """Package description shown by Sileo/Cydia: summary + small feature points."""
+    if control.get("Package") != "com.raulsaeed.rxtiktok":
+        return control.get("Description", "")
+
+    lines = [
+        "The most awesome TikTok tweak for iOS.",
+        " .",
+        " Features:",
+    ]
+    lines.extend(f" * {feature}" for feature in FEATURES)
+    return "\n".join(lines)
+
+
 def render_entry(entry: dict[str, str]) -> str:
     keys = [k for k in FIELD_ORDER if k in entry]
     keys += [k for k in entry if k not in keys]
@@ -155,6 +188,8 @@ def build_packages() -> bytes:
 
         entry = dict(control)
         entry.pop("Installed-Size", None)
+        entry["Description"] = description_for(control)
+        entry["Depiction"] = DEPICTION_URL
         entry["Filename"] = f"./debs/{deb.name}"
         entry["Size"] = str(len(data))
         entry["SHA256"] = hashlib.sha256(data).hexdigest()

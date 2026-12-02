@@ -2,11 +2,28 @@ Package: com.raulsaeed.rxtiktok
 Name: RXTikTok
 Version: 2.1.1
 Architecture: iphoneos-arm
-Description: An awesome tweak for TikTok!
+Description: The most awesome TikTok tweak for iOS.
+ .
+ Features:
+ * Auto story downloads, browsing and export
+ * Custom feed rules and filters
+ * Feed layout controls, hide tabs and top bar items
+ * Liquid Glass styling for iOS 26
+ * Custom fonts, accent color and profile backgrounds
+ * Always-on Picture in Picture
+ * Playback speed up to 3x and audio-only mode
+ * Save photos and videos with sound
+ * Custom voice notes for comments and DMs
+ * Inbox mark all as read
+ * Anonymous story viewing
+ * Region bypass and region changing
+ * Ad, sticker and content blocking
+ * Keep deleted messages and DM tools
 Maintainer: raul saeed
 Author: raul saeed
 Section: Tweaks
 Depends: mobilesubstrate
+Depiction: https://rxtiktok.github.io/repo.html
 Icon: https://rxtiktok.github.io/icons/RXLogo.jpg
 Filename: ./debs/com.raulsaeed.rxtiktok_2.1.1_rootful.deb
 Size: 9396830
@@ -16,11 +33,28 @@ Package: com.raulsaeed.rxtiktok
 Name: RXTikTok
 Version: 2.1.1
 Architecture: iphoneos-arm64
-Description: An awesome tweak for TikTok!
+Description: The most awesome TikTok tweak for iOS.
+ .
+ Features:
+ * Auto story downloads, browsing and export
+ * Custom feed rules and filters
+ * Feed layout controls, hide tabs and top bar items
+ * Liquid Glass styling for iOS 26
+ * Custom fonts, accent color and profile backgrounds
+ * Always-on Picture in Picture
+ * Playback speed up to 3x and audio-only mode
+ * Save photos and videos with sound
+ * Custom voice notes for comments and DMs
+ * Inbox mark all as read
+ * Anonymous story viewing
+ * Region bypass and region changing
+ * Ad, sticker and content blocking
+ * Keep deleted messages and DM tools
 Maintainer: raul saeed
 Author: raul saeed
 Section: Tweaks
 Depends: mobilesubstrate
+Depiction: https://rxtiktok.github.io/repo.html
 Icon: https://rxtiktok.github.io/icons/RXLogo.jpg
 Filename: ./debs/com.raulsaeed.rxtiktok_2.1.1_rootless.deb
 Size: 9106642

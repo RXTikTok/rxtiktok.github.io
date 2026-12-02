@@ -281,6 +281,11 @@ h1 {
     margin-bottom: 0.75rem;
 }
 
+.page-header .subtitle {
+    margin-left: 0;
+    max-width: 640px;
+}
+
 /* ── Buttons ─────────────────────────────────────────────────────── */
 
 .btn {
@@ -648,6 +653,100 @@ h1 {
     font-size: 0.85em;
 }
 
+/* ── Changelog ─────────────────────────────────────────────────── */
+
+.changelog {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.changelog-entry {
+    background: var(--bg-field);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.changelog-entry[open] {
+    border-color: var(--border-strong);
+}
+
+.changelog-entry summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1.15rem;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text);
+}
+
+.changelog-entry summary::-webkit-details-marker {
+    display: none;
+}
+
+.change-version {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.change-date {
+    font-size: 0.62rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--text-faint);
+    white-space: nowrap;
+}
+
+.changelog-body {
+    padding: 0 1.15rem 1.15rem;
+    border-top: 1px solid var(--border);
+}
+
+.change-group {
+    margin-top: 0.9rem;
+}
+
+.change-group h4 {
+    font-family: var(--font-ui);
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-soft);
+    margin-bottom: 0.4rem;
+}
+
+.change-group ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.change-group li {
+    position: relative;
+    padding-left: 0.9rem;
+    font-size: 0.78rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+}
+
+.change-group li::before {
+    content: "·";
+    position: absolute;
+    left: 0;
+    color: var(--text-faint);
+    font-weight: 700;
+}
+
 /* ── Status bar ─────────────────────────────────────────────────── */
 
 .statusbar {
@@ -870,6 +969,19 @@ h1 {
 
     .titlebar-nav {
         gap: 0.15rem;
+    }
+
+    .changelog-entry summary {
+        padding: 0.75rem 0.9rem;
+        font-size: 0.72rem;
+    }
+
+    .changelog-body {
+        padding: 0 0.9rem 0.9rem;
+    }
+
+    .change-date {
+        font-size: 0.58rem;
     }
 
     .purchase-note {
