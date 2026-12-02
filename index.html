@@ -5,10 +5,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RXTikTok Repository</title>
+    <meta name="description" content="Add RXTikTok to your favorite iOS app installer with one click.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+
+    <div class="titlebar">
+        <div class="titlebar-inner">
+            <div class="titlebar-left">
+                <svg class="pixel-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+                    <path d="M13 25H9V21H13V25Z" fill="currentColor" />
+                    <path d="M17 21H13V17H17V21Z" fill="currentColor" />
+                    <path d="M21 17H17V13H21V17Z" fill="currentColor" />
+                    <path d="M17 13H13V9H17V13Z" fill="currentColor" />
+                    <path d="M13 9H9V5H13V9Z" fill="currentColor" />
+                </svg>
+                <span class="titlebar-name">RXTikTok</span>
+                <span class="titlebar-path">~/repository</span>
+            </div>
+            <div class="titlebar-right">
+                <span class="chip">main</span>
+                <span class="chip" id="versionChip">v…</span>
+                <span class="chip chip-live"><span class="dot"></span>online</span>
+            </div>
+        </div>
+    </div>
 
     <div class="container">
         <header class="header">
@@ -20,154 +45,272 @@
                 signing services below.</p>
 
             <div class="download-section">
-                <button class="download-btn" onclick="downloadIPA()" id="downloadBtn">
-                    <span class="download-icon">⬇️</span>
-                    <span id="downloadText">Loading...</span>
+                <button class="btn btn-primary download-btn" onclick="downloadIPA()" id="downloadBtn">
+                    <svg class="btn-icon" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+                        <path d="M13 25H9V21H13V25Z" fill="currentColor" />
+                        <path d="M17 21H13V17H17V21Z" fill="currentColor" />
+                        <path d="M21 17H17V13H21V17Z" fill="currentColor" />
+                        <path d="M17 13H13V9H17V13Z" fill="currentColor" />
+                        <path d="M13 9H9V5H13V9Z" fill="currentColor" />
+                    </svg>
+                    <span id="downloadText">Loading…</span>
                     <span class="download-size" id="downloadSize"></span>
                 </button>
+                <p class="hint">
+                    <span class="hint-key">↵</span> download the ipa
+                    <span class="hint-sep">·</span> license $4.00 lifetime
+                </p>
             </div>
         </header>
 
         <main>
-            <section class="repos-section">
-                <div class="repo-card">
-                    <div class="repo-header">
-                        <img src="icons/esign.webp" alt="eSign" class="repo-icon esign">
-                        <h3 class="repo-title">eSign</h3>
-                    </div>
-                    <div class="repo-links">
-                        <a href="esign://addsource?url=https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/refs/heads/main/source.json"
-                            class="repo-link">Add to eSign</a>
-                    </div>
+            <section class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-label"><span class="prompt">❯</span> add to installer</h2>
+                    <span class="panel-hint">6 signing services</span>
                 </div>
+                <div class="repos-section">
+                    <div class="repo-card">
+                        <div class="repo-header">
+                            <img src="icons/esign.webp" alt="eSign" class="repo-icon">
+                            <div class="repo-meta">
+                                <h3 class="repo-title">eSign</h3>
+                                <span class="repo-tag">esign://</span>
+                            </div>
+                        </div>
+                        <div class="repo-links">
+                            <a href="esign://addsource?url=https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/refs/heads/main/source.json"
+                                class="btn btn-ghost repo-link">
+                                <svg class="btn-icon" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+                                    <path d="M13 25H9V21H13V25Z" fill="currentColor" />
+                                    <path d="M17 21H13V17H17V21Z" fill="currentColor" />
+                                    <path d="M21 17H17V13H21V17Z" fill="currentColor" />
+                                    <path d="M17 13H13V9H17V13Z" fill="currentColor" />
+                                    <path d="M13 9H9V5H13V9Z" fill="currentColor" />
+                                </svg>
+                                Add to eSign
+                            </a>
+                        </div>
+                    </div>
 
-                <div class="repo-card">
-                    <div class="repo-header">
-                        <img src="icons/gbox.png" alt="GBox" class="repo-icon gbox">
-                        <h3 class="repo-title">GBox</h3>
+                    <div class="repo-card">
+                        <div class="repo-header">
+                            <img src="icons/gbox.png" alt="GBox" class="repo-icon">
+                            <div class="repo-meta">
+                                <h3 class="repo-title">GBox</h3>
+                                <span class="repo-tag">gbox://</span>
+                            </div>
+                        </div>
+                        <div class="repo-links">
+                            <a href="gbox://AddSource/https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/refs/heads/main/source.json"
+                                class="btn btn-ghost repo-link">
+                                <svg class="btn-icon" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+                                    <path d="M13 25H9V21H13V25Z" fill="currentColor" />
+                                    <path d="M17 21H13V17H17V21Z" fill="currentColor" />
+                                    <path d="M21 17H17V13H21V17Z" fill="currentColor" />
+                                    <path d="M17 13H13V9H17V13Z" fill="currentColor" />
+                                    <path d="M13 9H9V5H13V9Z" fill="currentColor" />
+                                </svg>
+                                Add to GBox
+                            </a>
+                        </div>
                     </div>
-                    <div class="repo-links">
-                        <a href="gbox://AddSource/https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/refs/heads/main/source.json"
-                            class="repo-link">Add to GBox</a>
-                    </div>
-                </div>
 
-                <div class="repo-card">
-                    <div class="repo-header">
-                        <img src="icons/feather.png" alt="Feather" class="repo-icon feather">
-                        <h3 class="repo-title">Feather</h3>
+                    <div class="repo-card">
+                        <div class="repo-header">
+                            <img src="icons/feather.png" alt="Feather" class="repo-icon">
+                            <div class="repo-meta">
+                                <h3 class="repo-title">Feather</h3>
+                                <span class="repo-tag">feather://</span>
+                            </div>
+                        </div>
+                        <div class="repo-links">
+                            <a href="feather://source/https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/refs/heads/main/source.json"
+                                class="btn btn-ghost repo-link">
+                                <svg class="btn-icon" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+                                    <path d="M13 25H9V21H13V25Z" fill="currentColor" />
+                                    <path d="M17 21H13V17H17V21Z" fill="currentColor" />
+                                    <path d="M21 17H17V13H21V17Z" fill="currentColor" />
+                                    <path d="M17 13H13V9H17V13Z" fill="currentColor" />
+                                    <path d="M13 9H9V5H13V9Z" fill="currentColor" />
+                                </svg>
+                                Add to Feather
+                            </a>
+                        </div>
                     </div>
-                    <div class="repo-links">
-                        <a href="feather://source/https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/refs/heads/main/source.json"
-                            class="repo-link">Add to Feather</a>
-                    </div>
-                </div>
 
-                <div class="repo-card">
-                    <div class="repo-header">
-                        <img src="icons/altstore.png" alt="AltStore" class="repo-icon altstore">
-                        <h3 class="repo-title">AltStore</h3>
+                    <div class="repo-card">
+                        <div class="repo-header">
+                            <img src="icons/altstore.png" alt="AltStore" class="repo-icon">
+                            <div class="repo-meta">
+                                <h3 class="repo-title">AltStore</h3>
+                                <span class="repo-tag">altstore://</span>
+                            </div>
+                        </div>
+                        <div class="repo-links">
+                            <a href="altstore://source?url=https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/refs/heads/main/source.json"
+                                class="btn btn-ghost repo-link">
+                                <svg class="btn-icon" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+                                    <path d="M13 25H9V21H13V25Z" fill="currentColor" />
+                                    <path d="M17 21H13V17H17V21Z" fill="currentColor" />
+                                    <path d="M21 17H17V13H21V17Z" fill="currentColor" />
+                                    <path d="M17 13H13V9H17V13Z" fill="currentColor" />
+                                    <path d="M13 9H9V5H13V9Z" fill="currentColor" />
+                                </svg>
+                                Add to AltStore
+                            </a>
+                        </div>
                     </div>
-                    <div class="repo-links">
-                        <a href="altstore://source?url=https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/refs/heads/main/source.json"
-                            class="repo-link">Add to AltStore</a>
-                    </div>
-                </div>
 
-                <div class="repo-card">
-                    <div class="repo-header">
-                        <img src="icons/scarlet.webp" alt="Scarlet" class="repo-icon scarlet">
-                        <h3 class="repo-title">Scarlet</h3>
+                    <div class="repo-card">
+                        <div class="repo-header">
+                            <img src="icons/scarlet.webp" alt="Scarlet" class="repo-icon">
+                            <div class="repo-meta">
+                                <h3 class="repo-title">Scarlet</h3>
+                                <span class="repo-tag">scarlet://</span>
+                            </div>
+                        </div>
+                        <div class="repo-links">
+                            <a href="scarlet://repo=https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/refs/heads/main/source.json"
+                                class="btn btn-ghost repo-link">
+                                <svg class="btn-icon" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+                                    <path d="M13 25H9V21H13V25Z" fill="currentColor" />
+                                    <path d="M17 21H13V17H17V21Z" fill="currentColor" />
+                                    <path d="M21 17H17V13H21V17Z" fill="currentColor" />
+                                    <path d="M17 13H13V9H17V13Z" fill="currentColor" />
+                                    <path d="M13 9H9V5H13V9Z" fill="currentColor" />
+                                </svg>
+                                Add to Scarlet
+                            </a>
+                        </div>
                     </div>
-                    <div class="repo-links">
-                        <a href="scarlet://repo=https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/refs/heads/main/source.json"
-                            class="repo-link">Add to Scarlet</a>
-                    </div>
-                </div>
 
-                <div class="repo-card">
-                    <div class="repo-header">
-                        <img src="icons/kravasign.png" alt="KravaSigner" class="repo-icon krava">
-                        <h3 class="repo-title">KravaSigner</h3>
-                    </div>
-                    <div class="repo-links">
-                        <a href="kravasigner://addRepo=https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/refs/heads/main/source.json"
-                            class="repo-link">Add to KravaSigner</a>
+                    <div class="repo-card">
+                        <div class="repo-header">
+                            <img src="icons/kravasign.png" alt="KravaSigner" class="repo-icon">
+                            <div class="repo-meta">
+                                <h3 class="repo-title">KravaSigner</h3>
+                                <span class="repo-tag">kravasigner://</span>
+                            </div>
+                        </div>
+                        <div class="repo-links">
+                            <a href="kravasigner://addRepo=https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/refs/heads/main/source.json"
+                                class="btn btn-ghost repo-link">
+                                <svg class="btn-icon" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+                                    <path d="M13 25H9V21H13V25Z" fill="currentColor" />
+                                    <path d="M17 21H13V17H17V21Z" fill="currentColor" />
+                                    <path d="M21 17H17V13H21V17Z" fill="currentColor" />
+                                    <path d="M17 13H13V9H17V13Z" fill="currentColor" />
+                                    <path d="M13 9H9V5H13V9Z" fill="currentColor" />
+                                </svg>
+                                Add to KravaSigner
+                            </a>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <section class="manual-section">
-                <h2 class="manual-title">
-                    <span>📝</span>
-                    Add Manually
-                </h2>
-                <p class="manual-subtitle">Copy the repository URL below and add it
-                    manually to your preferred app installer</p>
+            <section class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-label"><span class="prompt">❯</span> add manually</h2>
+                    <span class="panel-hint">copy url</span>
+                </div>
+                <p class="panel-description">Copy the repository URL below and add it manually to your preferred app
+                    installer.</p>
 
                 <div class="copy-container">
-                    <div class="url-display" id="repoUrl">
+                    <div class="url-display">
+                        <span class="prompt">❯</span>
                         https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/refs/heads/main/source.json
                     </div>
-                    <button class="copy-btn" onclick="copyToClipboard()">
-                        📋 Copy Repository URL
+                    <button class="btn btn-light copy-btn" onclick="copyToClipboard()">
+                        <svg class="btn-icon" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+                            <path d="M13 25H9V21H13V25Z" fill="currentColor" />
+                            <path d="M17 21H13V17H17V21Z" fill="currentColor" />
+                            <path d="M21 17H17V13H21V17Z" fill="currentColor" />
+                            <path d="M17 13H13V9H17V13Z" fill="currentColor" />
+                            <path d="M13 9H9V5H13V9Z" fill="currentColor" />
+                        </svg>
+                        <span id="copyText">Copy repository url</span>
                     </button>
                 </div>
             </section>
 
-            <section class="purchase-section">
-                <h2 class="purchase-title">
-                    <span>💳</span>
-                    Purchase RXTikTok - $4.00 - Lifetime access!
-                </h2>
-                <p class="purchase-subtitle">Choose your preferred payment method to get access to RXTikTok</p>
+            <section class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-label"><span class="prompt">❯</span> purchase</h2>
+                    <span class="panel-hint">$4.00 · lifetime access</span>
+                </div>
+                <p class="panel-description">Choose your preferred payment method to get access to RXTikTok.</p>
 
                 <div class="payment-methods">
-                    <div class="payment-card paypal-card">
+                    <div class="payment-card">
                         <div class="payment-header">
-                            <div class="payment-icon">💰</div>
-                            <h3>PayPal & Cash App</h3>
+                            <span class="payment-marker marker-blue"></span>
+                            <h3>PayPal &amp; Cash App</h3>
                         </div>
-                        <p class="payment-description">Quick and secure payment via PayPal or Cash App</p>
-                        <a href="https://t.me/xavierhernan" class="payment-btn paypal-btn" target="_blank">
-                            <span>📱</span>
+                        <p class="payment-description">Quick and secure payment via PayPal or Cash App.</p>
+                        <a href="https://t.me/xavierhernan" class="btn btn-ghost payment-btn paypal-btn"
+                            target="_blank" rel="noopener">
+                            <svg class="btn-icon" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+                                <path d="M13 25H9V21H13V25Z" fill="currentColor" />
+                                <path d="M17 21H13V17H17V21Z" fill="currentColor" />
+                                <path d="M21 17H17V13H21V17Z" fill="currentColor" />
+                                <path d="M17 13H13V9H17V13Z" fill="currentColor" />
+                                <path d="M13 9H9V5H13V9Z" fill="currentColor" />
+                            </svg>
                             Contact @xavierhernan
                         </a>
                     </div>
 
-                    <div class="payment-card crypto-card">
+                    <div class="payment-card">
                         <div class="payment-header">
-                            <div class="payment-icon">₿</div>
+                            <span class="payment-marker marker-purple"></span>
                             <h3>Cryptocurrency</h3>
                         </div>
-                        <p class="payment-description">Pay with Bitcoin, Ethereum, and other cryptocurrencies</p>
-                        <a href="https://t.me/ashhadsaeed1" class="payment-btn crypto-btn" target="_blank">
-                            <span>🔐</span>
+                        <p class="payment-description">Pay with Bitcoin, Ethereum, and other cryptocurrencies.</p>
+                        <a href="https://t.me/ashhadsaeed1" class="btn btn-ghost payment-btn crypto-btn"
+                            target="_blank" rel="noopener">
+                            <svg class="btn-icon" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+                                <path d="M13 25H9V21H13V25Z" fill="currentColor" />
+                                <path d="M17 21H13V17H17V21Z" fill="currentColor" />
+                                <path d="M21 17H17V13H21V17Z" fill="currentColor" />
+                                <path d="M17 13H13V9H17V13Z" fill="currentColor" />
+                                <path d="M13 9H9V5H13V9Z" fill="currentColor" />
+                            </svg>
                             Contact @ashhadsaeed1
                         </a>
                     </div>
 
-                    <div class="payment-card card-payment">
+                    <div class="payment-card">
                         <div class="payment-header">
-                            <div class="payment-icon">💳</div>
-                            <h3>Credit/Debit Card</h3>
+                            <span class="payment-marker marker-green"></span>
+                            <h3>Credit / Debit Card</h3>
                         </div>
-                        <p class="payment-description">Pay instantly with your credit or debit card</p>
-                        <a href="https://buymeacoffee.com/raulsaeed79" class="payment-btn card-btn" target="_blank">
-                            <span>☕</span>
-                            Pay with Card
+                        <p class="payment-description">Pay instantly with your credit or debit card.</p>
+                        <a href="https://buymeacoffee.com/raulsaeed79" class="btn btn-ghost payment-btn card-btn"
+                            target="_blank" rel="noopener">
+                            <svg class="btn-icon" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+                                <path d="M13 25H9V21H13V25Z" fill="currentColor" />
+                                <path d="M17 21H13V17H17V21Z" fill="currentColor" />
+                                <path d="M21 17H17V13H21V17Z" fill="currentColor" />
+                                <path d="M17 13H13V9H17V13Z" fill="currentColor" />
+                                <path d="M13 9H9V5H13V9Z" fill="currentColor" />
+                            </svg>
+                            Pay with card
                         </a>
                     </div>
                 </div>
 
                 <div class="purchase-note">
-                    <p>💡 <strong>Note:</strong> After payment, you will get a license to activate the tweak.</p>
+                    <p><strong>note</strong> — after payment, you will receive a license to activate the tweak.</p>
                 </div>
             </section>
         </main>
 
-        <footer class="footer">
-            <p>RXTikTok Repository - Built with ❤️ for the iOS community</p>
+        <footer class="statusbar">
+            <span>❯ rxtiktok.github.io — built with ❤️ for the ios community</span>
+            <span class="statusbar-right">© RXTikTok</span>
         </footer>
     </div>
 
@@ -189,24 +332,32 @@
         }
 
         function updateDownloadButton() {
-            if (appData) {
-                const sizeInMB = Math.round(appData.size / (1024 * 1024));
-                document.getElementById('downloadText').textContent = `Download ${appData.name} v${appData.version}`;
-                document.getElementById('downloadSize').textContent = `(${sizeInMB} MB)`;
+            if (!appData) {
+                return;
+            }
+            const sizeInMB = Math.round(appData.size / (1024 * 1024));
+            document.getElementById('downloadText').textContent = `Download ${appData.name} v${appData.version}`;
+            document.getElementById('downloadSize').textContent = `${sizeInMB} MB`;
+            const versionChip = document.getElementById('versionChip');
+            if (versionChip) {
+                versionChip.textContent = `v${appData.version}`;
             }
         }
 
         function copyToClipboard() {
             const url = 'https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/refs/heads/main/source.json';
             navigator.clipboard.writeText(url).then(() => {
+                const label = document.getElementById('copyText');
                 const btn = document.querySelector('.copy-btn');
-                const originalText = btn.textContent;
-                btn.textContent = '✅ Copied!';
-                btn.style.background = '#02c39a';
+                const originalText = label.textContent;
+                label.textContent = '✓ copied';
+                btn.style.background = '#6cd2a7'; /* green.300 — success */
+                btn.style.borderColor = '#6cd2a7';
 
                 setTimeout(() => {
-                    btn.textContent = originalText;
+                    label.textContent = originalText;
                     btn.style.background = ''; // Revert to CSS default
+                    btn.style.borderColor = '';
                 }, 2000);
             }).catch(() => {
                 alert('Failed to copy. Please copy manually: ' + url);
@@ -228,41 +379,21 @@
             document.body.removeChild(link);
 
             // Update button to show download started
-            const btn = document.querySelector('.download-btn');
-            const originalHTML = btn.innerHTML;
-            const sizeInMB = Math.round(appData.size / (1024 * 1024));
-            btn.innerHTML = `<span>⏳</span> Download Started... <span class="download-size">(${sizeInMB} MB)</span>`;
-            btn.style.background = 'linear-gradient(135deg, #55a3ff, #003d82)';
+            const btn = document.getElementById('downloadBtn');
+            const textEl = document.getElementById('downloadText');
+            const originalText = textEl.textContent;
+            textEl.textContent = 'Download started…';
+            btn.style.background = '#de4408'; /* orange.700 — pressed */
 
             setTimeout(() => {
-                btn.innerHTML = originalHTML;
-                btn.style.background = 'linear-gradient(135deg, #667eea, #764ba2)';
+                textEl.textContent = originalText;
+                btn.style.background = ''; // Revert to CSS default
             }, 3000);
         }
 
-        // Add smooth scroll behavior for any internal links
+        // Load app data when page loads
         document.addEventListener('DOMContentLoaded', function () {
-            // Load app data when page loads
             loadAppData();
-            // Animate cards on scroll
-            const observerOptions = {
-                threshold: 0.1,
-                rootMargin: '0px 0px -50px 0px'
-            };
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0)';
-                    }
-                });
-            }, observerOptions);
-
-            // Observe all repo cards
-            document.querySelectorAll('.repo-card').forEach(card => {
-                observer.observe(card);
-            });
         });
     </script>
 </body>
