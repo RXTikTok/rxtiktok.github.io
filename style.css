@@ -623,6 +623,14 @@ h1 {
     width: 100%;
 }
 
+.mgr-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
 .mono-tag {
     color: var(--green);
     font-size: 0.85em;
