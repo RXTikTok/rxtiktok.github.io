@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#101013">
+    <title>Jailbreak Repo — RXTikTok</title>
+    <meta name="description" content="Add the RXTikTok APT repository to Sileo, Cydia, or Zebra. Rootful and rootless debs.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="titlebar">
+        <div class="titlebar-inner">
+            <div class="titlebar-left">
+                <svg class="pixel-arrow" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+                    <path d="M13 25H9V21H13V25Z" fill="currentColor" />
+                    <path d="M17 21H13V17H17V21Z" fill="currentColor" />
+                    <path d="M21 17H17V13H21V17Z" fill="currentColor" />
+                    <path d="M17 13H13V9H17V13Z" fill="currentColor" />
+                    <path d="M13 9H9V5H13V9Z" fill="currentColor" />
+                </svg>
+                <span class="titlebar-name">RXTikTok</span>
+                <span class="titlebar-path">~/repo</span>
+            </div>
+            <nav class="titlebar-nav" aria-label="Primary">
+                <a href="index.html" class="nav-link">downloads</a>
+                <a href="repo.html" class="nav-link is-active" aria-current="page">repo</a>
+                <a href="purchase.html" class="nav-link">purchase</a>
+            </nav>
+        </div>
+    </div>
+
+    <div class="container">
+        <header class="page-header">
+            <p class="page-eyebrow">❯ apt · rootful + rootless</p>
+            <h1>Jailbreak Repo</h1>
+            <p class="subtitle">Add the RXTikTok package repository to Sileo, Cydia, or Zebra. Both rootful
+                (<span class="mono-tag">iphoneos-arm</span>) and rootless (<span class="mono-tag">iphoneos-arm64</span>)
+                builds are served.</p>
+        </header>
+
+        <main>
+            <section class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-label"><span class="prompt">❯</span> add to package manager</h2>
+                    <span class="panel-hint">3 clients</span>
+                </div>
+
+                <div class="manager-links">
+                    <a href="sileo://source/https://rxtiktok.github.io/repo/" class="btn btn-ghost mgr-btn">
+                        <img src="icons/sileo.png" alt="" width="20" height="20" class="brand-icon">
+                        Add to Sileo
+                    </a>
+                    <a href="cydia://url/https://rxtiktok.github.io/repo/" class="btn btn-ghost mgr-btn">
+                        <img src="icons/cydia.png" alt="" width="20" height="20" class="brand-icon">
+                        Add to Cydia
+                    </a>
+                    <a href="zbra://sources/add/https://rxtiktok.github.io/repo/" class="btn btn-ghost mgr-btn">
+                        <img src="icons/zebra.png" alt="" width="20" height="20" class="brand-icon">
+                        Add to Zebra
+                    </a>
+                </div>
+
+                <div class="copy-container">
+                    <div class="url-display">
+                        <span class="prompt">❯</span>
+                        https://rxtiktok.github.io/repo/
+                    </div>
+                    <button class="btn btn-ghost copy-btn" onclick="copyRepoUrl()" id="repoCopyBtn">
+                        <svg class="btn-icon" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+                            <path d="M13 25H9V21H13V25Z" fill="currentColor" />
+                            <path d="M17 21H13V17H17V21Z" fill="currentColor" />
+                            <path d="M21 17H17V13H21V17Z" fill="currentColor" />
+                            <path d="M17 13H13V9H17V13Z" fill="currentColor" />
+                            <path d="M13 9H9V5H13V9Z" fill="currentColor" />
+                        </svg>
+                        <span id="repoCopyText">Copy repo url</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-label"><span class="prompt">❯</span> packages</h2>
+                    <span class="panel-hint">latest build</span>
+                </div>
+                <div class="package-list" id="packageList" aria-live="polite">
+                    <p class="package-empty">Loading packages…</p>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-label"><span class="prompt">❯</span> how it works</h2>
+                </div>
+                <ul class="info-list">
+                    <li>Add the repo with one of the buttons above, or copy the URL into your package manager.</li>
+                    <li>Open the repo, install <strong>RXTikTok</strong>, then respring.</li>
+                    <li>Your jailbreak's architecture is detected automatically: rootful installs
+                        <span class="mono-tag">iphoneos-arm</span>, rootless installs
+                        <span class="mono-tag">iphoneos-arm64</span>.</li>
+                    <li>The repo index is rebuilt from the released debs, so updates appear here first.</li>
+                </ul>
+            </section>
+        </main>
+
+        <footer class="statusbar">
+            <span>❯ rxtiktok.github.io — built with ❤️ for the ios community</span>
+            <span class="statusbar-right">© RXTikTok</span>
+        </footer>
+    </div>
+
+</body>
+
+</html>

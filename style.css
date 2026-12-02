@@ -175,6 +175,34 @@ body {
     text-overflow: ellipsis;
 }
 
+.titlebar-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex-shrink: 0;
+}
+
+.nav-link {
+    font-family: var(--font-ui);
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 0.35rem 0.55rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+    touch-action: manipulation;
+}
+
+.nav-link.is-active {
+    color: var(--text);
+    background: var(--bg-raised);
+    border-color: var(--border);
+}
+
 /* ── Layout ─────────────────────────────────────────────────────── */
 
 .container {
@@ -234,6 +262,25 @@ h1 {
     color: var(--text-muted);
 }
 
+/* Compact page headers for the repo / purchase pages */
+.page-header {
+    margin-bottom: 2.5rem;
+}
+
+.page-eyebrow {
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent-soft);
+    margin-bottom: 0.75rem;
+}
+
+.page-header h1 {
+    margin-bottom: 0.75rem;
+}
+
 /* ── Buttons ─────────────────────────────────────────────────────── */
 
 .btn {
@@ -263,7 +310,7 @@ h1 {
 }
 
 .btn:focus-visible {
-    outline: 2px solid var(--blue);
+    outline: 2px solid var(--accent-soft);
     outline-offset: 2px;
 }
 
@@ -310,6 +357,17 @@ h1 {
 .btn-ghost:active {
     background: var(--bg-raised-high);
     border-color: var(--border-strong);
+}
+
+/* Transient states (copied / downloading) */
+.btn.is-copied {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg-deep);
+}
+
+.btn-primary.is-downloading {
+    background: var(--accent-deep);
 }
 
 /* ── Download section ───────────────────────────────────────────── */
@@ -519,32 +577,6 @@ h1 {
     transition: border-color 0.15s;
 }
 
-.payment-header {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 0.75rem;
-}
-
-.payment-marker {
-    width: 10px;
-    height: 10px;
-    border-radius: 2px;
-    flex-shrink: 0;
-}
-
-.marker-blue {
-    background: var(--blue);
-}
-
-.marker-purple {
-    background: var(--purple);
-}
-
-.marker-green {
-    background: var(--green);
-}
-
 .payment-card h3 {
     font-family: var(--font-ui);
     font-size: 0.85rem;
@@ -552,6 +584,7 @@ h1 {
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--text);
+    margin-bottom: 0.5rem;
 }
 
 .payment-description {
@@ -562,31 +595,10 @@ h1 {
 
 .payment-btn {
     width: 100%;
-}
-
-/* Categorical accents: blue / purple / green (theme categorical) */
-.paypal-btn {
-    color: var(--blue);
-}
-
-.crypto-btn {
-    color: var(--purple);
-}
-
-.card-btn {
-    color: var(--green);
-}
-
-.paypal-btn:active {
-    background: var(--blue-deep);
-}
-
-.crypto-btn:active {
-    background: var(--purple-deep);
-}
-
-.card-btn:active {
-    background: var(--green-deep);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    padding-left: 0.9rem;
+    padding-right: 0.9rem;
 }
 
 /* ── Purchase note ──────────────────────────────────────────────── */
@@ -623,7 +635,7 @@ h1 {
     width: 100%;
 }
 
-.mgr-icon {
+.brand-icon {
     width: 20px;
     height: 20px;
     border-radius: 5px;
@@ -636,28 +648,86 @@ h1 {
     font-size: 0.85em;
 }
 
-.mgr-sileo {
-    color: var(--blue);
+/* ── Package list ──────────────────────────────────────────────── */
+
+.package-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
 }
 
-.mgr-sileo:active {
-    background: var(--blue-deep);
+.package-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: var(--bg-field);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.15rem;
 }
 
-.mgr-cydia {
-    color: var(--purple);
+.package-name {
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text);
 }
 
-.mgr-cydia:active {
-    background: var(--purple-deep);
+.package-id {
+    font-size: 0.75rem;
+    color: var(--text-faint);
 }
 
-.mgr-zebra {
-    color: var(--green);
+.package-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.4rem;
 }
 
-.mgr-zebra:active {
-    background: var(--green-deep);
+.tag {
+    font-family: var(--font-ui);
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.15rem 0.45rem;
+    white-space: nowrap;
+}
+
+.package-empty {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* ── Info list ─────────────────────────────────────────────────── */
+
+.info-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.info-list li {
+    position: relative;
+    padding-left: 1.1rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.info-list li::before {
+    content: "›";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
 }
 
 /* ── Status bar ─────────────────────────────────────────────────── */
@@ -714,40 +784,9 @@ h1 {
         border-color: var(--border-strong);
     }
 
-    .paypal-btn:hover {
-        background: var(--blue-deep);
-        border-color: var(--blue-mid);
-        color: var(--blue);
-    }
-
-    .crypto-btn:hover {
-        background: var(--purple-deep);
-        border-color: var(--purple-mid);
-        color: var(--purple);
-    }
-
-    .card-btn:hover {
-        background: var(--green-deep);
-        border-color: var(--green-mid);
-        color: var(--green);
-    }
-
-    .mgr-sileo:hover {
-        background: var(--blue-deep);
-        border-color: var(--blue-mid);
-        color: var(--blue);
-    }
-
-    .mgr-cydia:hover {
-        background: var(--purple-deep);
-        border-color: var(--purple-mid);
-        color: var(--purple);
-    }
-
-    .mgr-zebra:hover {
-        background: var(--green-deep);
-        border-color: var(--green-mid);
-        color: var(--green);
+    .nav-link:hover {
+        color: var(--text);
+        background: var(--bg-raised);
     }
 }
 
@@ -895,8 +934,34 @@ h1 {
         padding: 1.15rem;
     }
 
+    .payment-btn {
+        padding-left: 0.7rem;
+        padding-right: 0.7rem;
+        letter-spacing: 0.02em;
+    }
+
     .manager-links {
         grid-template-columns: 1fr;
+    }
+
+    .nav-link {
+        font-size: 0.58rem;
+        letter-spacing: 0.04em;
+        padding: 0.3rem 0.4rem;
+    }
+
+    .titlebar-nav {
+        gap: 0.15rem;
+    }
+
+    .package-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+    }
+
+    .package-tags {
+        justify-content: flex-start;
     }
 
     .purchase-note {

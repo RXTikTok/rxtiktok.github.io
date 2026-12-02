@@ -12,6 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -27,8 +28,13 @@
                     <path d="M13 9H9V5H13V9Z" fill="currentColor" />
                 </svg>
                 <span class="titlebar-name">RXTikTok</span>
-                <span class="titlebar-path">~/repository</span>
+                <span class="titlebar-path">~/downloads</span>
             </div>
+            <nav class="titlebar-nav" aria-label="Primary">
+                <a href="index.html" class="nav-link is-active" aria-current="page">downloads</a>
+                <a href="repo.html" class="nav-link">repo</a>
+                <a href="purchase.html" class="nav-link">purchase</a>
+            </nav>
         </div>
     </div>
 
@@ -209,49 +215,6 @@
 
             <section class="panel">
                 <div class="panel-header">
-                    <h2 class="panel-label"><span class="prompt">❯</span> sileo / cydia repo</h2>
-                    <span class="panel-hint">rootful + rootless</span>
-                </div>
-                <p class="panel-description">Add the RXTikTok package repository to Sileo, Cydia, or Zebra. Both
-                    rootful (<span class="mono-tag">iphoneos-arm</span>) and rootless
-                    (<span class="mono-tag">iphoneos-arm64</span>) builds are served.</p>
-
-                <div class="manager-links">
-                    <a href="sileo://source/https://rxtiktok.github.io/repo/" class="btn btn-ghost mgr-btn mgr-sileo">
-                        <img src="icons/sileo.png" alt="" width="20" height="20" class="mgr-icon">
-                        Add to Sileo
-                    </a>
-                    <a href="cydia://url/https://rxtiktok.github.io/repo/" class="btn btn-ghost mgr-btn mgr-cydia">
-                        <img src="icons/cydia.png" alt="" width="20" height="20" class="mgr-icon">
-                        Add to Cydia
-                    </a>
-                    <a href="zbra://sources/add/https://rxtiktok.github.io/repo/"
-                        class="btn btn-ghost mgr-btn mgr-zebra">
-                        <img src="icons/zebra.png" alt="" width="20" height="20" class="mgr-icon">
-                        Add to Zebra
-                    </a>
-                </div>
-
-                <div class="copy-container">
-                    <div class="url-display">
-                        <span class="prompt">❯</span>
-                        https://rxtiktok.github.io/repo/
-                    </div>
-                    <button class="btn btn-ghost copy-btn" onclick="copyRepoUrl()" id="repoCopyBtn">
-                        <svg class="btn-icon" viewBox="0 0 30 30" fill="none" aria-hidden="true">
-                            <path d="M13 25H9V21H13V25Z" fill="currentColor" />
-                            <path d="M17 21H13V17H17V21Z" fill="currentColor" />
-                            <path d="M21 17H17V13H21V17Z" fill="currentColor" />
-                            <path d="M17 13H13V9H17V13Z" fill="currentColor" />
-                            <path d="M13 9H9V5H13V9Z" fill="currentColor" />
-                        </svg>
-                        <span id="repoCopyText">Copy repo url</span>
-                    </button>
-                </div>
-            </section>
-
-            <section class="panel">
-                <div class="panel-header">
                     <h2 class="panel-label"><span class="prompt">❯</span> add manually</h2>
                     <span class="panel-hint">copy url</span>
                 </div>
@@ -263,7 +226,7 @@
                         <span class="prompt">❯</span>
                         https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/refs/heads/main/source.json
                     </div>
-                    <button class="btn btn-light copy-btn" onclick="copyToClipboard()" id="sourceCopyBtn">
+                    <button class="btn btn-light copy-btn" onclick="copySourceUrl()" id="sourceCopyBtn">
                         <svg class="btn-icon" viewBox="0 0 30 30" fill="none" aria-hidden="true">
                             <path d="M13 25H9V21H13V25Z" fill="currentColor" />
                             <path d="M17 21H13V17H17V21Z" fill="currentColor" />
@@ -271,79 +234,8 @@
                             <path d="M17 13H13V9H17V13Z" fill="currentColor" />
                             <path d="M13 9H9V5H13V9Z" fill="currentColor" />
                         </svg>
-                        <span id="copyText">Copy repository url</span>
+                        <span id="sourceCopyText">Copy installer url</span>
                     </button>
-                </div>
-            </section>
-
-            <section class="panel">
-                <div class="panel-header">
-                    <h2 class="panel-label"><span class="prompt">❯</span> purchase</h2>
-                    <span class="panel-hint">$4.00 · lifetime access</span>
-                </div>
-                <p class="panel-description">Choose your preferred payment method to get access to RXTikTok.</p>
-
-                <div class="payment-methods">
-                    <div class="payment-card">
-                        <div class="payment-header">
-                            <span class="payment-marker marker-blue"></span>
-                            <h3>PayPal &amp; Cash App</h3>
-                        </div>
-                        <p class="payment-description">Quick and secure payment via PayPal or Cash App.</p>
-                        <a href="https://t.me/xavierhernan" class="btn btn-ghost payment-btn paypal-btn"
-                            target="_blank" rel="noopener">
-                            <svg class="btn-icon" viewBox="0 0 30 30" fill="none" aria-hidden="true">
-                                <path d="M13 25H9V21H13V25Z" fill="currentColor" />
-                                <path d="M17 21H13V17H17V21Z" fill="currentColor" />
-                                <path d="M21 17H17V13H21V17Z" fill="currentColor" />
-                                <path d="M17 13H13V9H17V13Z" fill="currentColor" />
-                                <path d="M13 9H9V5H13V9Z" fill="currentColor" />
-                            </svg>
-                            Contact @xavierhernan
-                        </a>
-                    </div>
-
-                    <div class="payment-card">
-                        <div class="payment-header">
-                            <span class="payment-marker marker-purple"></span>
-                            <h3>Cryptocurrency</h3>
-                        </div>
-                        <p class="payment-description">Pay with Bitcoin, Ethereum, and other cryptocurrencies.</p>
-                        <a href="https://t.me/ashhadsaeed1" class="btn btn-ghost payment-btn crypto-btn"
-                            target="_blank" rel="noopener">
-                            <svg class="btn-icon" viewBox="0 0 30 30" fill="none" aria-hidden="true">
-                                <path d="M13 25H9V21H13V25Z" fill="currentColor" />
-                                <path d="M17 21H13V17H17V21Z" fill="currentColor" />
-                                <path d="M21 17H17V13H21V17Z" fill="currentColor" />
-                                <path d="M17 13H13V9H17V13Z" fill="currentColor" />
-                                <path d="M13 9H9V5H13V9Z" fill="currentColor" />
-                            </svg>
-                            Contact @ashhadsaeed1
-                        </a>
-                    </div>
-
-                    <div class="payment-card">
-                        <div class="payment-header">
-                            <span class="payment-marker marker-green"></span>
-                            <h3>Credit / Debit Card</h3>
-                        </div>
-                        <p class="payment-description">Pay instantly with your credit or debit card.</p>
-                        <a href="https://buymeacoffee.com/raulsaeed79" class="btn btn-ghost payment-btn card-btn"
-                            target="_blank" rel="noopener">
-                            <svg class="btn-icon" viewBox="0 0 30 30" fill="none" aria-hidden="true">
-                                <path d="M13 25H9V21H13V25Z" fill="currentColor" />
-                                <path d="M17 21H13V17H17V21Z" fill="currentColor" />
-                                <path d="M21 17H17V13H21V17Z" fill="currentColor" />
-                                <path d="M17 13H13V9H17V13Z" fill="currentColor" />
-                                <path d="M13 9H9V5H13V9Z" fill="currentColor" />
-                            </svg>
-                            Pay with card
-                        </a>
-                    </div>
-                </div>
-
-                <div class="purchase-note">
-                    <p><strong>note</strong> — after payment, you will receive a license to activate the tweak.</p>
                 </div>
             </section>
         </main>
@@ -354,94 +246,6 @@
         </footer>
     </div>
 
-    <script>
-        let appData = null;
-
-        const SOURCE_URL = 'https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/refs/heads/main/source.json';
-        const REPO_URL = 'https://rxtiktok.github.io/repo/';
-
-        async function loadAppData() {
-            try {
-                const response = await fetch(SOURCE_URL);
-                const data = await response.json();
-                appData = data.apps[0];
-                updateDownloadButton();
-            } catch (error) {
-                console.error('Failed to load app data:', error);
-                // Fallback to default values
-                document.getElementById('downloadText').textContent = 'Download RXTikTok';
-                document.getElementById('downloadSize').textContent = '';
-            }
-        }
-
-        function updateDownloadButton() {
-            if (!appData) {
-                return;
-            }
-            const sizeInMB = Math.round(appData.size / (1024 * 1024));
-            document.getElementById('downloadText').textContent = `Download ${appData.name} v${appData.version}`;
-            document.getElementById('downloadSize').textContent = `${sizeInMB} MB`;
-        }
-
-        function copyWithFeedback(url, btn, label) {
-            const originalText = label.textContent;
-            navigator.clipboard.writeText(url).then(() => {
-                label.textContent = '✓ copied';
-                btn.style.background = '#6cd2a7'; /* green.300 — success */
-                btn.style.borderColor = '#6cd2a7';
-                btn.style.color = '#101013';
-
-                setTimeout(() => {
-                    label.textContent = originalText;
-                    btn.style.background = ''; // Revert to CSS default
-                    btn.style.borderColor = '';
-                    btn.style.color = '';
-                }, 2000);
-            }).catch(() => {
-                alert('Failed to copy. Please copy manually: ' + url);
-            });
-        }
-
-        function copyToClipboard() {
-            copyWithFeedback(SOURCE_URL, document.getElementById('sourceCopyBtn'), document.getElementById('copyText'));
-        }
-
-        function copyRepoUrl() {
-            copyWithFeedback(REPO_URL, document.getElementById('repoCopyBtn'), document.getElementById('repoCopyText'));
-        }
-
-        function downloadIPA() {
-            if (!appData) {
-                alert('App data not loaded yet. Please try again.');
-                return;
-            }
-
-            // Create a temporary anchor element for download
-            const link = document.createElement('a');
-            link.href = appData.downloadURL;
-            link.download = `${appData.name}-v${appData.version}.ipa`;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-
-            // Update button to show download started
-            const btn = document.getElementById('downloadBtn');
-            const textEl = document.getElementById('downloadText');
-            const originalText = textEl.textContent;
-            textEl.textContent = 'Download started…';
-            btn.style.background = '#de4408'; /* orange.700 — pressed */
-
-            setTimeout(() => {
-                textEl.textContent = originalText;
-                btn.style.background = ''; // Revert to CSS default
-            }, 3000);
-        }
-
-        // Load app data when page loads
-        document.addEventListener('DOMContentLoaded', function () {
-            loadAppData();
-        });
-    </script>
 </body>
 
 </html>
