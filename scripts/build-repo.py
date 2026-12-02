@@ -51,21 +51,106 @@ DEPICTION_URL = "https://rxtiktok.github.io/repo.html"
 SILEO_DEPICTION_URL = "https://rxtiktok.github.io/repo/sileo-depiction.json"
 CHANGELOG_FILE = REPO / "changelog.json"
 
-FEATURES = [
-    "Auto story downloads, browsing and export",
-    "Custom feed rules and filters",
-    "Feed layout controls, hide tabs and top bar items",
-    "Liquid Glass styling for iOS 26",
-    "Custom fonts, accent color and profile backgrounds",
-    "Always-on Picture in Picture",
-    "Playback speed up to 3x and audio-only mode",
-    "Save photos and videos with sound",
-    "Custom voice notes for comments and DMs",
-    "Inbox mark all as read",
-    "Anonymous story viewing",
-    "Region bypass and region changing",
-    "Ad, sticker and content blocking",
-    "Keep deleted messages and DM tools",
+FEATURE_GROUPS = [
+    (
+        "Downloads",
+        [
+            "Customizable download menu (hide and reorder options)",
+            "Custom photo and video default download actions",
+            "Quick download actions (hold for menu)",
+            "Custom share panel — downloads, links, post information, playback",
+            "HD private video downloading",
+            "Save photos and videos with sound",
+            "Download stickers, live photos, and comment media",
+            "Save drafts and posts without watermarks",
+            "Download haptic feedback",
+        ],
+    ),
+    (
+        "Stories",
+        [
+            "Auto story downloads",
+            "Story browsing and export by creator",
+            "Story player with pinch/double-tap zoom and save queue",
+            "Mark stories as seen or viewed locally",
+            "Disable story photo auto-advance",
+            "Story video looping",
+            "Story like confirmation",
+            "Anonymous story viewing",
+        ],
+    ),
+    (
+        "Feed & interface",
+        [
+            "Custom feed rules (likes, views, age, country, caption, sound, and more)",
+            "Feed layout controls (likes, comments, share, favorites, avatar, music, username, caption, audio title, Tako, top bar)",
+            "Hide feed tabs and reorder swipe tabs",
+            "Hide tab bar tabs (Home, Friends/Discover, Inbox, Profile)",
+            "Remove Shop videos",
+            "Remove Tako AI buttons",
+            "Disable double-tap on feed and stories",
+            "Remove Find Similar button",
+            "Transparent comments",
+            "Confirmations and custom menus",
+        ],
+    ),
+    (
+        "Personalization",
+        [
+            "Liquid Glass styling for iOS 26",
+            "Custom fonts and font library (.ttf/.otf/.ttc)",
+            "Accent color override",
+            "Profile backgrounds and layout (Default/New/Old UI)",
+            "Fake likes count",
+        ],
+    ),
+    (
+        "Privacy & ads",
+        [
+            "Anonymous profile viewing and activity status",
+            "Hide RX elements in screenshots",
+            "Disable screenshot and screen recording detection in DMs",
+            "Remove TikTok referral ads",
+            "Enhanced ad blocking (MovieTok, AI content, App Store, location and movie ads)",
+            "Block specific TikTok sounds",
+            "Remove report flag in DMs",
+        ],
+    ),
+    (
+        "DMs & chats",
+        [
+            "Download DM media",
+            "Keep deleted messages with indicators",
+            "Upload custom voice notes and messages",
+            "Call confirmation and hide call button",
+            "Hide favorites star",
+            "Chat streak information",
+            "Exact last seen time",
+            "Mark as read upon reply",
+            "Inbox mark all as read",
+        ],
+    ),
+    (
+        "Playback",
+        [
+            "Always-on Picture in Picture",
+            "Playback speed up to 3x",
+            "Audio-only playback with screen off",
+            "Play in native player",
+            "Auto-scroll toggle in unsupported regions",
+        ],
+    ),
+    (
+        "Profiles & regions",
+        [
+            "Expanded profile information (region, counts, dates)",
+            "Account region info in Video Info",
+            "Bypass Russia ban and region changing",
+            "Bypass follow count search limit",
+            "IPA update checker",
+            "Auto-fetch new localizations",
+        ],
+    ),
 ]
 
 # Preferred field order in Packages (others are appended in control order).
@@ -176,18 +261,22 @@ def build_sileo_depiction() -> None:
     releases = data.get("releases", [])
     latest_version = releases[0]["version"] if releases else ""
 
-    features_html = "".join(f"<li>{html.escape(feature)}</li>" for feature in FEATURES)
+    features_html = ""
+    for group, features in FEATURE_GROUPS:
+        items = "".join(f"<li>{html.escape(feature)}</li>" for feature in features)
+        features_html += f"<p><strong>{html.escape(group)}</strong></p><ul>{items}</ul>"
+
     details_markdown = (
         "<style>"
-        ".rx{font-size:.85em;line-height:1.5}"
-        ".rx p{margin:0 0 .6rem}"
-        ".rx ul{margin:.2rem 0 .5rem 1.1rem;padding:0}"
+        ".rx{line-height:1.5}"
+        ".rx p{margin:.7rem 0 .3rem}"
+        ".rx ul{margin:.2rem 0 .6rem 1.1rem;padding:0}"
         ".rx li{margin:.15rem 0}"
         "</style>"
         '<div class="rx">'
         "<p>The most awesome TikTok tweak for iOS.</p>"
         "<p><strong>Features</strong></p>"
-        f"<ul>{features_html}</ul>"
+        f"{features_html}"
         "</div>"
     )
 
@@ -209,7 +298,7 @@ def build_sileo_depiction() -> None:
             {
                 "class": "DepictionTableTextView",
                 "title": "Architectures",
-                "text": "iphoneos-arm (rootful) · iphoneos-arm64 (rootless)",
+                "text": "rootful + rootless",
             },
             {
                 "class": "DepictionTableTextView",
@@ -280,7 +369,7 @@ def build_sileo_depiction() -> None:
 
 
 def description_for(control: dict[str, str]) -> str:
-    """Package description shown by Sileo/Cydia: summary + small feature points."""
+    """Package description shown by Sileo/Cydia: summary + feature points."""
     if control.get("Package") != "com.raulsaeed.rxtiktok":
         return control.get("Description", "")
 
@@ -289,7 +378,9 @@ def description_for(control: dict[str, str]) -> str:
         " .",
         " Features:",
     ]
-    lines.extend(f" * {feature}" for feature in FEATURES)
+    for group, features in FEATURE_GROUPS:
+        lines.append(f" * {group}")
+        lines.extend(f"   - {feature}" for feature in features)
     return "\n".join(lines)
 
 
