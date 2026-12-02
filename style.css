@@ -934,17 +934,61 @@ h1 {
         font-size: 0.88rem;
     }
 
+    .repos-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.6rem;
+    }
+
     .repo-card {
-        padding: 1rem;
+        padding: 0.8rem 0.7rem;
+    }
+
+    .repo-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.55rem;
+        margin-bottom: 0.7rem;
+        padding-bottom: 0;
+        border-bottom: 0;
     }
 
     .repo-icon {
-        width: 40px;
-        height: 40px;
+        width: 38px;
+        height: 38px;
+        margin-right: 0;
     }
 
     .repo-title {
-        font-size: 0.88rem;
+        font-size: 0.72rem;
+        letter-spacing: 0.03em;
+        line-height: 1.25;
+        word-break: break-word;
+    }
+
+    .repo-tag {
+        display: none;
+    }
+
+    .repo-link {
+        min-height: 36px;
+        padding: 0.35rem 0.4rem;
+        gap: 0.3rem;
+        font-size: 0;
+        letter-spacing: 0.05em;
+    }
+
+    .repo-link::before {
+        content: "add";
+        font-family: var(--font-ui);
+        font-size: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .repo-link .btn-icon {
+        width: 9px;
+        height: 9px;
     }
 
     .url-display {
