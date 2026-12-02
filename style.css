@@ -648,88 +648,6 @@ h1 {
     font-size: 0.85em;
 }
 
-/* ── Package list ──────────────────────────────────────────────── */
-
-.package-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-}
-
-.package-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    background: var(--bg-field);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1rem 1.15rem;
-}
-
-.package-name {
-    font-family: var(--font-ui);
-    font-size: 0.9rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--text);
-}
-
-.package-id {
-    font-size: 0.75rem;
-    color: var(--text-faint);
-}
-
-.package-tags {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 0.4rem;
-}
-
-.tag {
-    font-family: var(--font-ui);
-    font-size: 0.6rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--text-muted);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-sm);
-    padding: 0.15rem 0.45rem;
-    white-space: nowrap;
-}
-
-.package-empty {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-}
-
-/* ── Info list ─────────────────────────────────────────────────── */
-
-.info-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-}
-
-.info-list li {
-    position: relative;
-    padding-left: 1.1rem;
-    font-size: 0.9rem;
-    color: var(--text-muted);
-}
-
-.info-list li::before {
-    content: "›";
-    position: absolute;
-    left: 0;
-    color: var(--accent);
-    font-weight: 700;
-}
-
 /* ── Status bar ─────────────────────────────────────────────────── */
 
 .statusbar {
@@ -952,16 +870,6 @@ h1 {
 
     .titlebar-nav {
         gap: 0.15rem;
-    }
-
-    .package-row {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.6rem;
-    }
-
-    .package-tags {
-        justify-content: flex-start;
     }
 
     .purchase-note {
