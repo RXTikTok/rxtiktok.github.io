@@ -6,19 +6,19 @@ Codename: ios
 Architectures: iphoneos-arm iphoneos-arm64
 Components: main
 Description: RXTikTok tweak repository - rootful and rootless packages
-Date: Wed, 02 Dec 2026 20:11:15 GMT
+Date: Wed, 02 Dec 2026 20:21:08 GMT
 MD5Sum:
- 20d5c05d86d984005caa29d14d65cd18 2052 Packages
- 438aef3b4deaaa6ec5054d8875fdce41 720 Packages.gz
- 14ede3c259656ea26c94c711d27bd3c7 899 Packages.bz2
- 304c3c19f0e7e7f49fe6ab9dfc859c2c 796 Packages.xz
+ ad8cfe250c0c428fc1c9a63fefd2193a 2190 Packages
+ de5f216e4f6978f7fa6d4dc0cd499211 738 Packages.gz
+ 3887200b8d33a77d2d1836aee5852c1b 921 Packages.bz2
+ d7e4adabef9361fdd2f7c66be60b4534 812 Packages.xz
 SHA1:
- 0ca3d2351afdfc2e5f293d54872c62d214be83eb 2052 Packages
- f0dab8375dd0bb1ca6495244a9f335ce39d77bcd 720 Packages.gz
- 90c72027f38cd8e4b1e9271a93bdaca1a14b798f 899 Packages.bz2
- 57458980a17c64d7dd554a3c2c445dba4655fdf0 796 Packages.xz
+ b4f294d66d518786ec188cf65a4afeb7b2b64d96 2190 Packages
+ a42f8c6498c4517961d8b6ffc9f735bab65f55b5 738 Packages.gz
+ c1282377bbc35f0f422179beee8171ed5601004e 921 Packages.bz2
+ 96bae1da1d3aa1ee1a7b29d0d2a5950001aa16eb 812 Packages.xz
 SHA256:
- a134e6bcd4594fd114070847450dc7924eb805fa0f6b7df48ea8b7d7497a882a 2052 Packages
- 820072646f0f2f59c481fc89264a2d7a9f2dd4c09bd8c4235548e8d3dd79d43d 720 Packages.gz
- 3ad9cd568b4a0d3d1b2337135f85ac5704772527d1b53ef984de0edbb255a79d 899 Packages.bz2
- cb728e191b93def9b9b3946efabbacccbd11da5ab7b85d76b104a7f90e992e64 796 Packages.xz
+ a887488208b91fb2ba1332b9c137f8bf4b09a08ef491c275c5b587c2fd0d022c 2190 Packages
+ de2eace5fdbf0121d79de78e459673cd67f2c1bfed2b5a3cb0ea0a0d2abcf489 738 Packages.gz
+ 3d8c39fdb81a34aa9e040df9f84947e6ce999c47f4b19a9d80a6bfc162c61128 921 Packages.bz2
+ 8d90bf18fc4c8980e3afd8bf28dbbad922b5a9f7a81336dbcd0a81b68985ad15 812 Packages.xz

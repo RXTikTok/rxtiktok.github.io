@@ -24,6 +24,8 @@ from __future__ import annotations
 import bz2
 import gzip
 import hashlib
+import html
+import json
 import lzma
 import subprocess
 import sys
@@ -46,6 +48,8 @@ ARCHITECTURES = ["iphoneos-arm", "iphoneos-arm64"]
 DESCRIPTION = "RXTikTok tweak repository - rootful and rootless packages"
 ICON_URL = "https://rxtiktok.github.io/icons/RXLogo.jpg"
 DEPICTION_URL = "https://rxtiktok.github.io/repo.html"
+SILEO_DEPICTION_URL = "https://rxtiktok.github.io/repo/sileo-depiction.json"
+CHANGELOG_FILE = REPO / "changelog.json"
 
 FEATURES = [
     "Auto story downloads, browsing and export",
@@ -81,6 +85,7 @@ FIELD_ORDER = [
     "Provides",
     "Homepage",
     "Depiction",
+    "SileoDepiction",
     "Icon",
     "Filename",
     "Size",
@@ -153,6 +158,127 @@ def read_control(deb: Path) -> dict[str, str]:
     return control_from_dpkg(deb) or control_from_archive(deb)
 
 
+def format_release_date(value: str) -> str:
+    try:
+        parsed = datetime.strptime(value, "%Y-%m-%d")
+    except ValueError:
+        return value
+    return f"{parsed.strftime('%B')} {parsed.day}, {parsed.year}"
+
+
+def build_sileo_depiction() -> None:
+    """Write a native Sileo depiction with a Details and Changelog tab."""
+    if not CHANGELOG_FILE.exists():
+        print(f"  (skipping Sileo depiction: {CHANGELOG_FILE.name} not found)")
+        return
+
+    data = json.loads(CHANGELOG_FILE.read_text(encoding="utf-8"))
+    releases = data.get("releases", [])
+    latest_version = releases[0]["version"] if releases else ""
+
+    features_html = "".join(f"<li>{html.escape(feature)}</li>" for feature in FEATURES)
+    details_markdown = (
+        "<style>"
+        ".rx{font-size:.85em;line-height:1.5}"
+        ".rx p{margin:0 0 .6rem}"
+        ".rx ul{margin:.2rem 0 .5rem 1.1rem;padding:0}"
+        ".rx li{margin:.15rem 0}"
+        "</style>"
+        '<div class="rx">'
+        "<p>The most awesome TikTok tweak for iOS.</p>"
+        "<p><strong>Features</strong></p>"
+        f"<ul>{features_html}</ul>"
+        "</div>"
+    )
+
+    details_tab = {
+        "class": "DepictionStackView",
+        "tabname": "Details",
+        "views": [
+            {
+                "class": "DepictionMarkdownView",
+                "useRawFormat": True,
+                "markdown": details_markdown,
+            },
+            {"class": "DepictionSeparatorView"},
+            {
+                "class": "DepictionTableTextView",
+                "title": "Version",
+                "text": latest_version,
+            },
+            {
+                "class": "DepictionTableTextView",
+                "title": "Architectures",
+                "text": "iphoneos-arm (rootful) · iphoneos-arm64 (rootless)",
+            },
+            {
+                "class": "DepictionTableTextView",
+                "title": "License",
+                "text": "$4.00 · lifetime",
+            },
+        ],
+    }
+
+    changelog_views: list[dict] = []
+    for release in releases:
+        changelog_views.append(
+            {
+                "class": "DepictionLayerView",
+                "views": [
+                    {
+                        "class": "DepictionLabelView",
+                        "text": release["version"],
+                        "fontWeight": "bold",
+                        "fontSize": 16,
+                    },
+                    {
+                        "class": "DepictionLabelView",
+                        "text": format_release_date(release["date"]),
+                        "fontWeight": "semibold",
+                        "fontSize": 16,
+                        "textColor": "#696969",
+                        "alignment": 2,
+                    },
+                ],
+            }
+        )
+
+        lines: list[str] = []
+        for group in ("added", "fixed", "changed", "removed"):
+            items = release.get("groups", {}).get(group) or []
+            if not items:
+                continue
+            lines.append(f"**{group.capitalize()}**")
+            lines.extend(f"- {item}" for item in items)
+            lines.append("")
+
+        changelog_views.append(
+            {
+                "class": "DepictionMarkdownView",
+                "markdown": "\n".join(lines).strip(),
+            }
+        )
+
+    depiction = {
+        "class": "DepictionTabView",
+        "minVersion": "0.4",
+        "tintColor": "#fa500f",
+        "tabs": [
+            details_tab,
+            {
+                "class": "DepictionStackView",
+                "tabname": "Changelog",
+                "views": changelog_views,
+            },
+        ],
+    }
+
+    (REPO / "sileo-depiction.json").write_text(
+        json.dumps(depiction, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+
+
 def description_for(control: dict[str, str]) -> str:
     """Package description shown by Sileo/Cydia: summary + small feature points."""
     if control.get("Package") != "com.raulsaeed.rxtiktok":
@@ -190,6 +316,7 @@ def build_packages() -> bytes:
         entry.pop("Installed-Size", None)
         entry["Description"] = description_for(control)
         entry["Depiction"] = DEPICTION_URL
+        entry["SileoDepiction"] = SILEO_DEPICTION_URL
         entry["Filename"] = f"./debs/{deb.name}"
         entry["Size"] = str(len(data))
         entry["SHA256"] = hashlib.sha256(data).hexdigest()
@@ -235,6 +362,7 @@ def main() -> None:
 
     print("Reading packages:")
     packages = build_packages()
+    build_sileo_depiction()
 
     (REPO / "Packages").write_bytes(packages)
     (REPO / "Packages.gz").write_bytes(gzip.compress(packages, compresslevel=9, mtime=0))
@@ -246,9 +374,16 @@ def main() -> None:
     )
 
     print("\nWrote:")
-    for name in ("Packages", "Packages.gz", "Packages.bz2", "Packages.xz", "Release"):
+    for name in (
+        "Packages",
+        "Packages.gz",
+        "Packages.bz2",
+        "Packages.xz",
+        "Release",
+        "sileo-depiction.json",
+    ):
         path = REPO / name
-        print(f"  {name:<14} {path.stat().st_size:>8} bytes")
+        print(f"  {name:<22} {path.stat().st_size:>8} bytes")
 
 
 if __name__ == "__main__":

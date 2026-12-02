@@ -1,0 +1,231 @@
+{
+  "releases": [
+    {
+      "version": "2.1.1",
+      "date": "2026-12-02",
+      "groups": {
+        "added": [
+          "Auto Story Downloads — auto-save watched or loaded stories locally",
+          "Story Browsing & Export — browse by creator in grid/list view, filter or delete, and save photo stories & videos with sound",
+          "Story Player & Save Queue — pinch/double-tap zoom, top-bar actions, inbox shortcut, and automatic/manual retry queue",
+          "Custom Rules — hide feed videos matching all/any conditions (likes, views, age, country, caption, sound, etc.), excluding DMs, stories, and your own profile",
+          "Feed Layout — immediately hide likes, comments, share, favorites, avatar, music, username, caption, audio title, Tako, and top bar items",
+          "Remove Feed Tabs — hide top feed tabs from the bar and swipe order",
+          "Liquid Glass (iOS 26) — glass styling for the tab bar, buttons, menus, feed controls, sheets, dialogs, cards, stories, and more",
+          "Hide Tab Bar Tabs — hide Home, Friends/Discover, Inbox, or Profile tabs",
+          "Custom Fonts & Font Library — import .ttf/.otf/.ttc fonts",
+          "Accent Color — override TikTok's brand red and color unseen story rings",
+          "Custom Comment Voice Notes — force in all regions and post audio/video files as voice comments",
+          "Inbox Mark All as Read",
+          "Feed Filters & Removed Posts — filter by date, duration, blocklists, popularity, country, photo posts, or reposts, and view removal history",
+          "Always Picture in Picture — opens PiP automatically when leaving TikTok",
+          "Playback Speed & Audio — remember speed, up to 3x, and audio-only playback with the screen off",
+          "Transparent Comments — adjust transparency and raise the video when comments open",
+          "Save Photo With Sound — supported in the story viewer and Download All With Sound",
+          "Profile Backgrounds & Layout — download other users' backgrounds and switch between Default, New UI, or Old UI",
+          "Fake Likes Count — formatted count next to followers & following",
+          "Confirmations & Menu — favorites confirmation, share send confirmation, and an optional Why Recommended download row"
+        ],
+        "fixed": [
+          "OLED Keyboard iOS 26 — glass keyboard staying grey",
+          "Inbox Story Tray — Block AI Generated dropping stories and causing repeats",
+          "Busy Group Chats — typing lag from Keep Deleted Messages",
+          "DM Voice & Media — voice swap/recording on newer builds, native DM media downloader",
+          "Language & Startup — tweak language overriding iOS/keyboard languages, Start in Following once per launch",
+          "Profile & Filtering — scoped fake stats/verified badge to your profile, gated profile filtering behind User Profiles",
+          "Story Viewer — reliable playback and media detection, profile navigation bar hit-testing",
+          "Country Picker Layout — bottom cell being cut off",
+          "Media & UI Extras — photo story background music, region picker search, smooth download progress toast"
+        ],
+        "changed": [
+          "Settings reorganized — added Interface, Playback, and Auto Story Downloads sections",
+          "Hide Tako — renamed from Remove TikTok AI Button and moved to Feed Layout",
+          "Anonymous Story Viewer — uses the new player with zoom and top-bar downloads",
+          "Bypass Russia Ban & Region — moved to Region → Advanced Region Settings",
+          "Download filenames — named \"description - author\", numbered for carousels",
+          "Updated translations"
+        ],
+        "removed": [
+          "Hide Top Feed Items — use LIVE Button & Feed Tabs in Feed Layout instead",
+          "Egypt Stickers",
+          "Embedded Links"
+        ]
+      }
+    },
+    {
+      "version": "2.0.4",
+      "date": "2026-10-27",
+      "groups": {
+        "added": [
+          "[NEW] Bypass Russia Ban 2.0 — without VPN, select Belarus region",
+          "Customizable Download Menu — hide/reorder options",
+          "Custom Photo Default Download Action",
+          "Custom Video Default Download Action",
+          "Quick Download Actions — hold for menu",
+          "Custom Share Panel — downloads, links, post information, playback",
+          "Opt-In RXTikTok .IPA Update Checker",
+          "Auto-Fetch New Localization — select a language to pull latest translations",
+          "Manually Mark Stories as Seen",
+          "Mark Stories as Viewed Locally",
+          "Expanded Profile Information — region/counts/dates",
+          "Profile Background Support",
+          "Call Confirmation",
+          "Hide Call Button in Chats",
+          "Hide Favorites Star in Chats",
+          "Chat Streak Information",
+          "Exact \"Last Seen\" Time",
+          "Keep Deleted Messages",
+          "Deleted Message Indicators",
+          "Hold to Download Comment Photos",
+          "Hold to Download Comment Stickers",
+          "Download Live Photos from Comments",
+          "Enhanced Ad-Block Filtering — following/DMs/profiles",
+          "Block Location Ads",
+          "Block Movie Ads",
+          "Block Specific TikTok Sounds",
+          "Download Haptic Feedback"
+        ],
+        "fixed": [
+          "Story Photo/Video Downloads — correct media detection, HD private videos",
+          "Download Button Disappearing",
+          "Downloaded Sticker Playback Speed",
+          "Clear Display Button Showing Incorrect State",
+          "Custom Voice Note Uploading",
+          "Mark Seen on Reply",
+          "Group Chat Eye Button — crashes/interaction",
+          "Always Open Safari",
+          "60s Auto Clear History",
+          "Accurate Upload Region Flags"
+        ],
+        "changed": [
+          "Automatic Custom Voice Notes — duration, conversion, uploading, playback",
+          "Upload Region Flag — tappable country name",
+          "DM Filtering moved to Filter Locations",
+          "Simplified Profile Information Layout",
+          "Reorganized feature positions and settings tabs",
+          "Automatic Temp Downloaded File Cleanup"
+        ],
+        "removed": [
+          "Pull to Camera",
+          "Enable Small Emoji",
+          "Bypass Media Limit",
+          "Enable Pin Chat",
+          "Add Folders to Inbox",
+          "Comment Location Flags",
+          "Transparent Comments",
+          "Auto Unfold Long Comments",
+          "Increase Comment Character Limit"
+        ]
+      }
+    },
+    {
+      "version": "1.6.6",
+      "date": "2026-03-08",
+      "groups": {
+        "added": [
+          "[NEW] Bypass Russia Ban — without VPN",
+          "Block more types of ads/content — MovieTok, AI generated content, App Store app downloads",
+          "Save drafts/posts without watermarks",
+          "Download Live Photos as videos",
+          "Download stickers",
+          "Remove sticker recommendations",
+          "Confirmation for quick sharing",
+          "Confirmation for quick reposting",
+          "Hide RX elements in screenshots",
+          "Upload custom voice messages",
+          "Remove report flag in DMs"
+        ],
+        "fixed": [
+          "Hide ADs",
+          "Story videos crashing",
+          "Photo quality downloads",
+          "Photo comments not saving",
+          "Importing configurations",
+          "Some feature descriptions cut early",
+          "Fake verification badge",
+          "Hide Play/Pause Button — black stories",
+          "Some broken strings"
+        ],
+        "changed": [
+          "Profile picture saving layout",
+          "Refactored filtering settings — new submenu in Feed Settings"
+        ],
+        "removed": [
+          "Enable HD Uploads",
+          "Comment Location Flags"
+        ]
+      }
+    },
+    {
+      "version": "1.5.4",
+      "date": "2025-12-22",
+      "groups": {
+        "added": [
+          "Anonymous Activity Status",
+          "Bypass follow count search bar limit of 5k",
+          "English strings completely rewritten",
+          "Remove Shop Videos",
+          "Play in Native Player",
+          "Download DM Media",
+          "Disable Double-Tap on Feed",
+          "Disable Double-Tap on Stories",
+          "Toggle to show Auto-Scroll in unsupported regions",
+          "Account Region Info in Video Info",
+          "Remove Find Similar button when pausing a video",
+          "Remove Tako AI button above profile pictures",
+          "Story Like Confirmation"
+        ],
+        "fixed": [
+          "Always Open in Safari re-added",
+          "Importing Settings",
+          "Follow Confirmation in Profiles",
+          "Tab Bar Labels Toggle",
+          "Confirmations for Actions",
+          "Channel Link in Credits"
+        ],
+        "changed": [
+          "Full country names shown on Video Info",
+          "More JB detection changes"
+        ],
+        "removed": [
+          "Comment Redesign",
+          "Comment Mass Reply Unfold"
+        ]
+      }
+    },
+    {
+      "version": "1.4.5",
+      "date": "2025-08-17",
+      "groups": {
+        "added": [
+          "HD Private Video Downloading",
+          "Anonymous Profile Viewing",
+          "Save your RX config to the Keychain",
+          "Disable Story Photo Auto-Advance",
+          "Story Video Looping",
+          "Remove TikTok Referral ADs",
+          "Mark as Read upon Reply",
+          "Disable screenshot & screen recording detection in DMs",
+          "Instant RX language change",
+          "Code optimization"
+        ],
+        "fixed": [
+          "Liking posts, DM requests, reposting",
+          "Photo downloading",
+          "Saved banner dismissing",
+          "Offline video downloading",
+          "Profile picture downloading",
+          "USA region selection",
+          "Offline videos slider count"
+        ],
+        "changed": [
+          "Settings style re-format"
+        ],
+        "removed": [
+          "Creator Profile Pull (broken)",
+          "Extended Bio Character Limit (now server-sided)"
+        ]
+      }
+    }
+  ]
+}

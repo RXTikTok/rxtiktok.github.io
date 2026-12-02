@@ -1,0 +1,157 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.4",
+  "tintColor": "#fa500f",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "Details",
+      "views": [
+        {
+          "class": "DepictionMarkdownView",
+          "useRawFormat": true,
+          "markdown": "<style>.rx{font-size:.85em;line-height:1.5}.rx p{margin:0 0 .6rem}.rx ul{margin:.2rem 0 .5rem 1.1rem;padding:0}.rx li{margin:.15rem 0}</style><div class=\"rx\"><p>The most awesome TikTok tweak for iOS.</p><p><strong>Features</strong></p><ul><li>Auto story downloads, browsing and export</li><li>Custom feed rules and filters</li><li>Feed layout controls, hide tabs and top bar items</li><li>Liquid Glass styling for iOS 26</li><li>Custom fonts, accent color and profile backgrounds</li><li>Always-on Picture in Picture</li><li>Playback speed up to 3x and audio-only mode</li><li>Save photos and videos with sound</li><li>Custom voice notes for comments and DMs</li><li>Inbox mark all as read</li><li>Anonymous story viewing</li><li>Region bypass and region changing</li><li>Ad, sticker and content blocking</li><li>Keep deleted messages and DM tools</li></ul></div>"
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Version",
+          "text": "2.1.1"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Architectures",
+          "text": "iphoneos-arm (rootful) · iphoneos-arm64 (rootless)"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "License",
+          "text": "$4.00 · lifetime"
+        }
+      ]
+    },
+    {
+      "class": "DepictionStackView",
+      "tabname": "Changelog",
+      "views": [
+        {
+          "class": "DepictionLayerView",
+          "views": [
+            {
+              "class": "DepictionLabelView",
+              "text": "2.1.1",
+              "fontWeight": "bold",
+              "fontSize": 16
+            },
+            {
+              "class": "DepictionLabelView",
+              "text": "December 2, 2026",
+              "fontWeight": "semibold",
+              "fontSize": 16,
+              "textColor": "#696969",
+              "alignment": 2
+            }
+          ]
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**Added**\n- Auto Story Downloads — auto-save watched or loaded stories locally\n- Story Browsing & Export — browse by creator in grid/list view, filter or delete, and save photo stories & videos with sound\n- Story Player & Save Queue — pinch/double-tap zoom, top-bar actions, inbox shortcut, and automatic/manual retry queue\n- Custom Rules — hide feed videos matching all/any conditions (likes, views, age, country, caption, sound, etc.), excluding DMs, stories, and your own profile\n- Feed Layout — immediately hide likes, comments, share, favorites, avatar, music, username, caption, audio title, Tako, and top bar items\n- Remove Feed Tabs — hide top feed tabs from the bar and swipe order\n- Liquid Glass (iOS 26) — glass styling for the tab bar, buttons, menus, feed controls, sheets, dialogs, cards, stories, and more\n- Hide Tab Bar Tabs — hide Home, Friends/Discover, Inbox, or Profile tabs\n- Custom Fonts & Font Library — import .ttf/.otf/.ttc fonts\n- Accent Color — override TikTok's brand red and color unseen story rings\n- Custom Comment Voice Notes — force in all regions and post audio/video files as voice comments\n- Inbox Mark All as Read\n- Feed Filters & Removed Posts — filter by date, duration, blocklists, popularity, country, photo posts, or reposts, and view removal history\n- Always Picture in Picture — opens PiP automatically when leaving TikTok\n- Playback Speed & Audio — remember speed, up to 3x, and audio-only playback with the screen off\n- Transparent Comments — adjust transparency and raise the video when comments open\n- Save Photo With Sound — supported in the story viewer and Download All With Sound\n- Profile Backgrounds & Layout — download other users' backgrounds and switch between Default, New UI, or Old UI\n- Fake Likes Count — formatted count next to followers & following\n- Confirmations & Menu — favorites confirmation, share send confirmation, and an optional Why Recommended download row\n\n**Fixed**\n- OLED Keyboard iOS 26 — glass keyboard staying grey\n- Inbox Story Tray — Block AI Generated dropping stories and causing repeats\n- Busy Group Chats — typing lag from Keep Deleted Messages\n- DM Voice & Media — voice swap/recording on newer builds, native DM media downloader\n- Language & Startup — tweak language overriding iOS/keyboard languages, Start in Following once per launch\n- Profile & Filtering — scoped fake stats/verified badge to your profile, gated profile filtering behind User Profiles\n- Story Viewer — reliable playback and media detection, profile navigation bar hit-testing\n- Country Picker Layout — bottom cell being cut off\n- Media & UI Extras — photo story background music, region picker search, smooth download progress toast\n\n**Changed**\n- Settings reorganized — added Interface, Playback, and Auto Story Downloads sections\n- Hide Tako — renamed from Remove TikTok AI Button and moved to Feed Layout\n- Anonymous Story Viewer — uses the new player with zoom and top-bar downloads\n- Bypass Russia Ban & Region — moved to Region → Advanced Region Settings\n- Download filenames — named \"description - author\", numbered for carousels\n- Updated translations\n\n**Removed**\n- Hide Top Feed Items — use LIVE Button & Feed Tabs in Feed Layout instead\n- Egypt Stickers\n- Embedded Links"
+        },
+        {
+          "class": "DepictionLayerView",
+          "views": [
+            {
+              "class": "DepictionLabelView",
+              "text": "2.0.4",
+              "fontWeight": "bold",
+              "fontSize": 16
+            },
+            {
+              "class": "DepictionLabelView",
+              "text": "October 27, 2026",
+              "fontWeight": "semibold",
+              "fontSize": 16,
+              "textColor": "#696969",
+              "alignment": 2
+            }
+          ]
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**Added**\n- [NEW] Bypass Russia Ban 2.0 — without VPN, select Belarus region\n- Customizable Download Menu — hide/reorder options\n- Custom Photo Default Download Action\n- Custom Video Default Download Action\n- Quick Download Actions — hold for menu\n- Custom Share Panel — downloads, links, post information, playback\n- Opt-In RXTikTok .IPA Update Checker\n- Auto-Fetch New Localization — select a language to pull latest translations\n- Manually Mark Stories as Seen\n- Mark Stories as Viewed Locally\n- Expanded Profile Information — region/counts/dates\n- Profile Background Support\n- Call Confirmation\n- Hide Call Button in Chats\n- Hide Favorites Star in Chats\n- Chat Streak Information\n- Exact \"Last Seen\" Time\n- Keep Deleted Messages\n- Deleted Message Indicators\n- Hold to Download Comment Photos\n- Hold to Download Comment Stickers\n- Download Live Photos from Comments\n- Enhanced Ad-Block Filtering — following/DMs/profiles\n- Block Location Ads\n- Block Movie Ads\n- Block Specific TikTok Sounds\n- Download Haptic Feedback\n\n**Fixed**\n- Story Photo/Video Downloads — correct media detection, HD private videos\n- Download Button Disappearing\n- Downloaded Sticker Playback Speed\n- Clear Display Button Showing Incorrect State\n- Custom Voice Note Uploading\n- Mark Seen on Reply\n- Group Chat Eye Button — crashes/interaction\n- Always Open Safari\n- 60s Auto Clear History\n- Accurate Upload Region Flags\n\n**Changed**\n- Automatic Custom Voice Notes — duration, conversion, uploading, playback\n- Upload Region Flag — tappable country name\n- DM Filtering moved to Filter Locations\n- Simplified Profile Information Layout\n- Reorganized feature positions and settings tabs\n- Automatic Temp Downloaded File Cleanup\n\n**Removed**\n- Pull to Camera\n- Enable Small Emoji\n- Bypass Media Limit\n- Enable Pin Chat\n- Add Folders to Inbox\n- Comment Location Flags\n- Transparent Comments\n- Auto Unfold Long Comments\n- Increase Comment Character Limit"
+        },
+        {
+          "class": "DepictionLayerView",
+          "views": [
+            {
+              "class": "DepictionLabelView",
+              "text": "1.6.6",
+              "fontWeight": "bold",
+              "fontSize": 16
+            },
+            {
+              "class": "DepictionLabelView",
+              "text": "March 8, 2026",
+              "fontWeight": "semibold",
+              "fontSize": 16,
+              "textColor": "#696969",
+              "alignment": 2
+            }
+          ]
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**Added**\n- [NEW] Bypass Russia Ban — without VPN\n- Block more types of ads/content — MovieTok, AI generated content, App Store app downloads\n- Save drafts/posts without watermarks\n- Download Live Photos as videos\n- Download stickers\n- Remove sticker recommendations\n- Confirmation for quick sharing\n- Confirmation for quick reposting\n- Hide RX elements in screenshots\n- Upload custom voice messages\n- Remove report flag in DMs\n\n**Fixed**\n- Hide ADs\n- Story videos crashing\n- Photo quality downloads\n- Photo comments not saving\n- Importing configurations\n- Some feature descriptions cut early\n- Fake verification badge\n- Hide Play/Pause Button — black stories\n- Some broken strings\n\n**Changed**\n- Profile picture saving layout\n- Refactored filtering settings — new submenu in Feed Settings\n\n**Removed**\n- Enable HD Uploads\n- Comment Location Flags"
+        },
+        {
+          "class": "DepictionLayerView",
+          "views": [
+            {
+              "class": "DepictionLabelView",
+              "text": "1.5.4",
+              "fontWeight": "bold",
+              "fontSize": 16
+            },
+            {
+              "class": "DepictionLabelView",
+              "text": "December 22, 2025",
+              "fontWeight": "semibold",
+              "fontSize": 16,
+              "textColor": "#696969",
+              "alignment": 2
+            }
+          ]
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**Added**\n- Anonymous Activity Status\n- Bypass follow count search bar limit of 5k\n- English strings completely rewritten\n- Remove Shop Videos\n- Play in Native Player\n- Download DM Media\n- Disable Double-Tap on Feed\n- Disable Double-Tap on Stories\n- Toggle to show Auto-Scroll in unsupported regions\n- Account Region Info in Video Info\n- Remove Find Similar button when pausing a video\n- Remove Tako AI button above profile pictures\n- Story Like Confirmation\n\n**Fixed**\n- Always Open in Safari re-added\n- Importing Settings\n- Follow Confirmation in Profiles\n- Tab Bar Labels Toggle\n- Confirmations for Actions\n- Channel Link in Credits\n\n**Changed**\n- Full country names shown on Video Info\n- More JB detection changes\n\n**Removed**\n- Comment Redesign\n- Comment Mass Reply Unfold"
+        },
+        {
+          "class": "DepictionLayerView",
+          "views": [
+            {
+              "class": "DepictionLabelView",
+              "text": "1.4.5",
+              "fontWeight": "bold",
+              "fontSize": 16
+            },
+            {
+              "class": "DepictionLabelView",
+              "text": "August 17, 2025",
+              "fontWeight": "semibold",
+              "fontSize": 16,
+              "textColor": "#696969",
+              "alignment": 2
+            }
+          ]
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**Added**\n- HD Private Video Downloading\n- Anonymous Profile Viewing\n- Save your RX config to the Keychain\n- Disable Story Photo Auto-Advance\n- Story Video Looping\n- Remove TikTok Referral ADs\n- Mark as Read upon Reply\n- Disable screenshot & screen recording detection in DMs\n- Instant RX language change\n- Code optimization\n\n**Fixed**\n- Liking posts, DM requests, reposting\n- Photo downloading\n- Saved banner dismissing\n- Offline video downloading\n- Profile picture downloading\n- USA region selection\n- Offline videos slider count\n\n**Changed**\n- Settings style re-format\n\n**Removed**\n- Creator Profile Pull (broken)\n- Extended Bio Character Limit (now server-sided)"
+        }
+      ]
+    }
+  ]
+}

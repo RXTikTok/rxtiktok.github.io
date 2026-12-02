@@ -85,8 +85,83 @@ function downloadIPA() {
     }, 3000);
 }
 
+/* ── Changelog ─────────────────────────────────────────────────── */
+
+async function initChangelog() {
+    const host = document.getElementById('changelog');
+    if (!host) {
+        return;
+    }
+
+    try {
+        const data = await fetch('repo/changelog.json', { cache: 'no-store' }).then((response) => {
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+            return response.json();
+        });
+
+        host.textContent = '';
+
+        data.releases.forEach((release, index) => {
+            const details = document.createElement('details');
+            details.className = 'changelog-entry';
+            details.open = index === 0;
+
+            const summary = document.createElement('summary');
+            const version = document.createElement('span');
+            version.className = 'change-version';
+
+            const prompt = document.createElement('span');
+            prompt.className = 'prompt';
+            prompt.textContent = '❯';
+            version.append(prompt, document.createTextNode(` v${release.version}`));
+
+            const date = document.createElement('span');
+            date.className = 'change-date';
+            date.textContent = release.date;
+
+            summary.append(version, date);
+            details.append(summary);
+
+            const body = document.createElement('div');
+            body.className = 'changelog-body';
+
+            for (const [group, items] of Object.entries(release.groups)) {
+                if (!items.length) {
+                    continue;
+                }
+
+                const groupEl = document.createElement('div');
+                groupEl.className = 'change-group';
+
+                const heading = document.createElement('h4');
+                heading.textContent = group;
+                groupEl.append(heading);
+
+                const list = document.createElement('ul');
+                for (const item of items) {
+                    const li = document.createElement('li');
+                    li.textContent = item;
+                    list.append(li);
+                }
+
+                groupEl.append(list);
+                body.append(groupEl);
+            }
+
+            details.append(body);
+            host.append(details);
+        });
+    } catch (error) {
+        console.error('Failed to load changelog:', error);
+        host.textContent = 'Could not load the changelog.';
+    }
+}
+
 /* ── Init ──────────────────────────────────────────────────────── */
 
 document.addEventListener('DOMContentLoaded', () => {
     initDownload();
+    initChangelog();
 });

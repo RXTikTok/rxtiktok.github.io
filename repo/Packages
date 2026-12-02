@@ -24,6 +24,7 @@ Author: raul saeed
 Section: Tweaks
 Depends: mobilesubstrate
 Depiction: https://rxtiktok.github.io/repo.html
+SileoDepiction: https://rxtiktok.github.io/repo/sileo-depiction.json
 Icon: https://rxtiktok.github.io/icons/RXLogo.jpg
 Filename: ./debs/com.raulsaeed.rxtiktok_2.1.1_rootful.deb
 Size: 9396830
@@ -55,6 +56,7 @@ Author: raul saeed
 Section: Tweaks
 Depends: mobilesubstrate
 Depiction: https://rxtiktok.github.io/repo.html
+SileoDepiction: https://rxtiktok.github.io/repo/sileo-depiction.json
 Icon: https://rxtiktok.github.io/icons/RXLogo.jpg
 Filename: ./debs/com.raulsaeed.rxtiktok_2.1.1_rootless.deb
 Size: 9106642
