@@ -29,11 +29,6 @@
                 <span class="titlebar-name">RXTikTok</span>
                 <span class="titlebar-path">~/repository</span>
             </div>
-            <div class="titlebar-right">
-                <span class="chip">main</span>
-                <span class="chip" id="versionChip">v…</span>
-                <span class="chip chip-live"><span class="dot"></span>online</span>
-            </div>
         </div>
     </div>
 
@@ -214,6 +209,67 @@
 
             <section class="panel">
                 <div class="panel-header">
+                    <h2 class="panel-label"><span class="prompt">❯</span> sileo / cydia repo</h2>
+                    <span class="panel-hint">rootful + rootless</span>
+                </div>
+                <p class="panel-description">Add the RXTikTok package repository to Sileo, Cydia, or Zebra. Both
+                    rootful (<span class="mono-tag">iphoneos-arm</span>) and rootless
+                    (<span class="mono-tag">iphoneos-arm64</span>) builds are served.</p>
+
+                <div class="manager-links">
+                    <a href="sileo://source/https://rxtiktok.github.io/repo/" class="btn btn-ghost mgr-btn mgr-sileo">
+                        <svg class="btn-icon" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+                            <path d="M13 25H9V21H13V25Z" fill="currentColor" />
+                            <path d="M17 21H13V17H17V21Z" fill="currentColor" />
+                            <path d="M21 17H17V13H21V17Z" fill="currentColor" />
+                            <path d="M17 13H13V9H17V13Z" fill="currentColor" />
+                            <path d="M13 9H9V5H13V9Z" fill="currentColor" />
+                        </svg>
+                        Add to Sileo
+                    </a>
+                    <a href="cydia://url/https://rxtiktok.github.io/repo/" class="btn btn-ghost mgr-btn mgr-cydia">
+                        <svg class="btn-icon" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+                            <path d="M13 25H9V21H13V25Z" fill="currentColor" />
+                            <path d="M17 21H13V17H17V21Z" fill="currentColor" />
+                            <path d="M21 17H17V13H21V17Z" fill="currentColor" />
+                            <path d="M17 13H13V9H17V13Z" fill="currentColor" />
+                            <path d="M13 9H9V5H13V9Z" fill="currentColor" />
+                        </svg>
+                        Add to Cydia
+                    </a>
+                    <a href="zbra://sources/add/https://rxtiktok.github.io/repo/"
+                        class="btn btn-ghost mgr-btn mgr-zebra">
+                        <svg class="btn-icon" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+                            <path d="M13 25H9V21H13V25Z" fill="currentColor" />
+                            <path d="M17 21H13V17H17V21Z" fill="currentColor" />
+                            <path d="M21 17H17V13H21V17Z" fill="currentColor" />
+                            <path d="M17 13H13V9H17V13Z" fill="currentColor" />
+                            <path d="M13 9H9V5H13V9Z" fill="currentColor" />
+                        </svg>
+                        Add to Zebra
+                    </a>
+                </div>
+
+                <div class="copy-container">
+                    <div class="url-display">
+                        <span class="prompt">❯</span>
+                        https://rxtiktok.github.io/repo/
+                    </div>
+                    <button class="btn btn-ghost copy-btn" onclick="copyRepoUrl()" id="repoCopyBtn">
+                        <svg class="btn-icon" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+                            <path d="M13 25H9V21H13V25Z" fill="currentColor" />
+                            <path d="M17 21H13V17H17V21Z" fill="currentColor" />
+                            <path d="M21 17H17V13H21V17Z" fill="currentColor" />
+                            <path d="M17 13H13V9H17V13Z" fill="currentColor" />
+                            <path d="M13 9H9V5H13V9Z" fill="currentColor" />
+                        </svg>
+                        <span id="repoCopyText">Copy repo url</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-header">
                     <h2 class="panel-label"><span class="prompt">❯</span> add manually</h2>
                     <span class="panel-hint">copy url</span>
                 </div>
@@ -225,7 +281,7 @@
                         <span class="prompt">❯</span>
                         https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/refs/heads/main/source.json
                     </div>
-                    <button class="btn btn-light copy-btn" onclick="copyToClipboard()">
+                    <button class="btn btn-light copy-btn" onclick="copyToClipboard()" id="sourceCopyBtn">
                         <svg class="btn-icon" viewBox="0 0 30 30" fill="none" aria-hidden="true">
                             <path d="M13 25H9V21H13V25Z" fill="currentColor" />
                             <path d="M17 21H13V17H17V21Z" fill="currentColor" />
@@ -319,9 +375,12 @@
     <script>
         let appData = null;
 
+        const SOURCE_URL = 'https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/refs/heads/main/source.json';
+        const REPO_URL = 'https://rxtiktok.github.io/repo/';
+
         async function loadAppData() {
             try {
-                const response = await fetch('https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/refs/heads/main/source.json');
+                const response = await fetch(SOURCE_URL);
                 const data = await response.json();
                 appData = data.apps[0];
                 updateDownloadButton();
@@ -340,30 +399,33 @@
             const sizeInMB = Math.round(appData.size / (1024 * 1024));
             document.getElementById('downloadText').textContent = `Download ${appData.name} v${appData.version}`;
             document.getElementById('downloadSize').textContent = `${sizeInMB} MB`;
-            const versionChip = document.getElementById('versionChip');
-            if (versionChip) {
-                versionChip.textContent = `v${appData.version}`;
-            }
         }
 
-        function copyToClipboard() {
-            const url = 'https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/refs/heads/main/source.json';
+        function copyWithFeedback(url, btn, label) {
+            const originalText = label.textContent;
             navigator.clipboard.writeText(url).then(() => {
-                const label = document.getElementById('copyText');
-                const btn = document.querySelector('.copy-btn');
-                const originalText = label.textContent;
                 label.textContent = '✓ copied';
                 btn.style.background = '#6cd2a7'; /* green.300 — success */
                 btn.style.borderColor = '#6cd2a7';
+                btn.style.color = '#101013';
 
                 setTimeout(() => {
                     label.textContent = originalText;
                     btn.style.background = ''; // Revert to CSS default
                     btn.style.borderColor = '';
+                    btn.style.color = '';
                 }, 2000);
             }).catch(() => {
                 alert('Failed to copy. Please copy manually: ' + url);
             });
+        }
+
+        function copyToClipboard() {
+            copyWithFeedback(SOURCE_URL, document.getElementById('sourceCopyBtn'), document.getElementById('copyText'));
+        }
+
+        function copyRepoUrl() {
+            copyWithFeedback(REPO_URL, document.getElementById('repoCopyBtn'), document.getElementById('repoCopyText'));
         }
 
         function downloadIPA() {

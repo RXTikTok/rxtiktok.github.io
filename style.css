@@ -175,43 +175,6 @@ body {
     text-overflow: ellipsis;
 }
 
-.titlebar-right {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex-shrink: 0;
-}
-
-/* Chips — terminal status tokens */
-.chip {
-    font-family: var(--font-ui);
-    font-size: 0.65rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text-muted);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-sm);
-    padding: 0.15rem 0.55rem;
-    white-space: nowrap;
-}
-
-.chip-live {
-    color: var(--green);
-    border-color: rgba(108, 210, 167, 0.4);
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-}
-
-.dot {
-    width: 6px;
-    height: 6px;
-    background: var(--green);
-    border-radius: 50%;
-    display: inline-block;
-}
-
 /* ── Layout ─────────────────────────────────────────────────────── */
 
 .container {
@@ -647,6 +610,48 @@ h1 {
     /* markdown strong */
 }
 
+/* ── Jailbreak repo ─────────────────────────────────────────────── */
+
+.manager-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.mgr-btn {
+    width: 100%;
+}
+
+.mono-tag {
+    color: var(--green);
+    font-size: 0.85em;
+}
+
+.mgr-sileo {
+    color: var(--blue);
+}
+
+.mgr-sileo:active {
+    background: var(--blue-deep);
+}
+
+.mgr-cydia {
+    color: var(--purple);
+}
+
+.mgr-cydia:active {
+    background: var(--purple-deep);
+}
+
+.mgr-zebra {
+    color: var(--green);
+}
+
+.mgr-zebra:active {
+    background: var(--green-deep);
+}
+
 /* ── Status bar ─────────────────────────────────────────────────── */
 
 .statusbar {
@@ -714,6 +719,24 @@ h1 {
     }
 
     .card-btn:hover {
+        background: var(--green-deep);
+        border-color: var(--green-mid);
+        color: var(--green);
+    }
+
+    .mgr-sileo:hover {
+        background: var(--blue-deep);
+        border-color: var(--blue-mid);
+        color: var(--blue);
+    }
+
+    .mgr-cydia:hover {
+        background: var(--purple-deep);
+        border-color: var(--purple-mid);
+        color: var(--purple);
+    }
+
+    .mgr-zebra:hover {
         background: var(--green-deep);
         border-color: var(--green-mid);
         color: var(--green);
@@ -798,17 +821,6 @@ h1 {
         letter-spacing: 0.06em;
     }
 
-    /* keep the bar compact: version is shown on the download button */
-    .chip {
-        font-size: 0.6rem;
-        padding: 0.12rem 0.45rem;
-        letter-spacing: 0.05em;
-    }
-
-    .titlebar-right .chip:not(.chip-live) {
-        display: none;
-    }
-
     .logo-img,
     .logo-fallback {
         width: 84px;
@@ -873,6 +885,10 @@ h1 {
 
     .payment-card {
         padding: 1.15rem;
+    }
+
+    .manager-links {
+        grid-template-columns: 1fr;
     }
 
     .purchase-note {

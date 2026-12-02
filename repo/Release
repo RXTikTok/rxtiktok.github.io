@@ -1,0 +1,24 @@
+Origin: RXTikTok
+Label: RXTikTok
+Suite: stable
+Version: 1.0
+Codename: ios
+Architectures: iphoneos-arm iphoneos-arm64
+Components: main
+Description: RXTikTok tweak repository - rootful and rootless packages
+Date: Wed, 02 Dec 2026 19:35:59 GMT
+MD5Sum:
+ ed96b9d7a7c5c979432802482f19da34 822 Packages
+ 12ac12ecdccf5dd97b356712f8d58e24 374 Packages.gz
+ 00b97b4eb2d3a6efac373414dcd17a07 461 Packages.bz2
+ b072b4c718df5c1b74a030821911bde6 440 Packages.xz
+SHA1:
+ ca595b18d7bc812b3b1c2af2aa6aeb382c30c1d8 822 Packages
+ 035178f50f7446b39d42b0715575920d2ada41cc 374 Packages.gz
+ fb58c9e76215f2c412f01bbadc3c2f4b5998d6e1 461 Packages.bz2
+ b3aed8e62a9049c746227df96dbc9363efe7d011 440 Packages.xz
+SHA256:
+ 699a978c6f33675477296716386a09468728eb01be6c88dbdcdfeb4513f70597 822 Packages
+ 79c5a40ab71a2a6a83aa3d7e37543541e435c19757eb32c776e3dd128fda1215 374 Packages.gz
+ fb196f1f90929a08bc037f917a861d3c01e002a3f8152dfeeec0a0ffda62e1b3 461 Packages.bz2
+ 1ea6bc8feea1a90ea921a107e9cd0e566ba2309aee22518695ee14a5d4d44d88 440 Packages.xz

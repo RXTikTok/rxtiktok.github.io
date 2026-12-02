@@ -1,0 +1,13 @@
+{
+    "class": "FeaturedBannersView",
+    "itemSize": "{263, 148}",
+    "itemCornerRadius": 8,
+    "banners": [
+        {
+            "url": "https://rxtiktok.github.io/repo/banner.png",
+            "title": "RXTikTok",
+            "package": "com.raulsaeed.rxtiktok",
+            "hideShadow": false
+        }
+    ]
+}

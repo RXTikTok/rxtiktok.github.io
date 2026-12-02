@@ -1,0 +1,27 @@
+Package: com.raulsaeed.rxtiktok
+Name: RXTikTok
+Version: 2.1.1
+Architecture: iphoneos-arm
+Description: An awesome tweak for TikTok!
+Maintainer: raul saeed
+Author: raul saeed
+Section: Tweaks
+Depends: mobilesubstrate
+Icon: https://rxtiktok.github.io/icons/RXLogo.jpg
+Filename: ./debs/com.raulsaeed.rxtiktok_2.1.1_rootful.deb
+Size: 9396830
+SHA256: 867be03b88c233e2b3506c7952c78ef96fcc9206398630cd67cb9365b692ea6e
+
+Package: com.raulsaeed.rxtiktok
+Name: RXTikTok
+Version: 2.1.1
+Architecture: iphoneos-arm64
+Description: An awesome tweak for TikTok!
+Maintainer: raul saeed
+Author: raul saeed
+Section: Tweaks
+Depends: mobilesubstrate
+Icon: https://rxtiktok.github.io/icons/RXLogo.jpg
+Filename: ./debs/com.raulsaeed.rxtiktok_2.1.1_rootless.deb
+Size: 9106642
+SHA256: ecf64d3f7625e4560498023b90e1674341b9115fe6035379c2d82f11bf2f76e5
