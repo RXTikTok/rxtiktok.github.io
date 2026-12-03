@@ -50,6 +50,7 @@ ICON_URL = "https://rxtiktok.github.io/icons/RXLogo.jpg"
 DEPICTION_URL = "https://rxtiktok.github.io/repo.html"
 SILEO_DEPICTION_URL = "https://rxtiktok.github.io/repo/sileo-depiction.json"
 CHANGELOG_FILE = REPO / "changelog.json"
+FEATURES_FILE = REPO / "features.json"
 
 FEATURE_GROUPS = [
     (
@@ -335,6 +336,20 @@ def read_control(deb: Path) -> dict[str, str]:
     return control_from_dpkg(deb) or control_from_archive(deb)
 
 
+def load_feature_groups() -> list[tuple[str, list[str]]]:
+    """Feature groups from repo/features.json (the tweak's settings), with fallback."""
+    if FEATURES_FILE.exists():
+        data = json.loads(FEATURES_FILE.read_text(encoding="utf-8"))
+        groups = [
+            (group["name"], group["features"])
+            for group in data.get("groups", [])
+            if group.get("features")
+        ]
+        if groups:
+            return groups
+    return FEATURE_GROUPS
+
+
 def format_release_date(value: str) -> str:
     try:
         parsed = datetime.strptime(value, "%Y-%m-%d")
@@ -354,7 +369,7 @@ def build_sileo_depiction() -> None:
     latest_version = releases[0]["version"] if releases else ""
 
     features_html = ""
-    for group, features in FEATURE_GROUPS:
+    for group, features in load_feature_groups():
         items = "".join(f"<li>{html.escape(feature)}</li>" for feature in features)
         features_html += f"<p><strong>{html.escape(group)}</strong></p><ul>{items}</ul>"
 
@@ -470,7 +485,7 @@ def description_for(control: dict[str, str]) -> str:
         " .",
         " Features:",
     ]
-    for group, features in FEATURE_GROUPS:
+    for group, features in load_feature_groups():
         lines.append(f" * {group}")
         lines.extend(f"   - {feature}" for feature in features)
     return "\n".join(lines)

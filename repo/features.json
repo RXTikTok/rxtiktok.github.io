@@ -1,0 +1,267 @@
+{
+  "groups": [
+    {
+      "name": "Ads & content filtering",
+      "features": [
+        "Filter locations (feed, search, profiles, DMs)",
+        "Block Videos with App Ads",
+        "Block Videos with Location Ads",
+        "Block Videos with Shop Ads",
+        "Block AI-generated posts",
+        "Block specific TikTok sounds",
+        "Block movie ads",
+        "Disable AI-generated replies",
+        "Disables filtering for posts shared in Direct Messages. Note: Disabling this option makes videos sent to you show 'Post unavailable'.",
+        "Hides 'Creator Earns a Commission' Posts",
+        "Hides ADs from Appearing in Your Feed",
+        "Hide TikTok Rewards ads",
+        "Block story view reports",
+        "Removes Content Recommendations (Friend Recommendations, Etc.)",
+        "Removes Shop Posts from Feed.",
+        "Remove the top-left ad view"
+      ]
+    },
+    {
+      "name": "Downloads & share",
+      "features": [
+        "Adds a Download Button to Media Sent in DMs",
+        "Download profile backgrounds",
+        "Adds a Download Button to Posts and Stories",
+        "Asks for Confirmation Before Sending a Video to the Selected People",
+        "Customize the download menu",
+        "Customize the share panel",
+        "Download or View Stories Anonymously. by using the new download button on users profile.",
+        "Enables Downloading Stickers in Comments",
+        "Save with creator and caption in the filename",
+        "Open share sheet after download",
+        "Remove media watermarks",
+        "Remove draft watermarks",
+        "Save profile pictures",
+        "Show Copy Music Link Option",
+        "Show Copy Video Link Option",
+        "Show Download HD Video Option",
+        "Show Download Music Option",
+        "Show Download Photos Option",
+        "Show Download Video Option",
+        "Show Post Info Option",
+        "Show RX Download Options in Share Panel",
+        "Post info in download menu"
+      ]
+    },
+    {
+      "name": "Stories",
+      "features": [
+        "Asks for Confirmation Before Liking a Story",
+        "Bulk download stories from all or selected creators",
+        "Disables Double-Tap to Like in Stories",
+        "Enables Posting Comment Replies as a Story",
+        "Loops Videos in Stories",
+        "Mark stories seen locally",
+        "Save all stories with sound",
+        "Saved Stories library with retention (24 hours, 7 days, 30 days, or forever)",
+        "Stops Story Photos from Advancing",
+        "Use the selected color for unseen stories",
+        "Wi-Fi-only story saving"
+      ]
+    },
+    {
+      "name": "Feed layout",
+      "features": [
+        "Disables Double Tap to Like in Feed",
+        "Disables Swiping Left and Right in the Feed",
+        "Disables the 'Visual Search' Button in Feed when Pausing a Video",
+        "Show post progress bar",
+        "Show the Hide UI button",
+        "Captions on reposts (unsupported regions)",
+        "Native auto-scroll (unsupported regions)",
+        "Hide buttons, text and tabs in the feed",
+        "Hides Following, Friends and For You at the top",
+        "Hides Labels in the Tab Bar",
+        "Hides Live Streams from the Feed",
+        "Hides the bookmark button and its count",
+        "Hides the Camera Button",
+        "Hides the comments button and its count",
+        "Hides the creator’s @username",
+        "Hides the creator’s avatar and the follow button",
+        "Hides the Friends Notification Badge",
+        "Hides the Home tab",
+        "Hides the Inbox Notification Badge",
+        "Hides the Inbox tab",
+        "Hides the like button and its count",
+        "Hides the LIVE button at the top of the feed",
+        "Hides the Play/Pause View in Feed",
+        "Hides the Profile tab",
+        "Hides the scrolling sound name under the caption",
+        "Hides the search button at the top of the feed",
+        "Hides the second tab",
+        "Hides the share button and its count",
+        "Hides the spinning music disc",
+        "Hides the Streak Pet",
+        "Hides the video description and its hashtags",
+        "Removes other people's reposts from “Following” and “Friends”, keeping their own videos",
+        "Removes photo posts from the feed, keeping videos",
+        "Removes the Tako AI button from the feed’s right bar",
+        "Removes the TikTok AI (tako) Button from the FYP",
+        "Show the Hide/Show elements toggle",
+        "Start in the Following tab"
+      ]
+    },
+    {
+      "name": "Filters & rules",
+      "features": [
+        "Also hides videos posted after the end date",
+        "Hides or keeps videos by the country they come from",
+        "Hides videos from these accounts",
+        "Hides videos longer than the maximum",
+        "Hides videos outside the lengths below",
+        "Hides videos posted outside the dates below",
+        "Hides videos shorter than the minimum",
+        "Hides videos whose caption contains one of these words",
+        "Hides videos with fewer likes",
+        "Hides videos with fewer views"
+      ]
+    },
+    {
+      "name": "Comments",
+      "features": [
+        "Adds a button to the comment bar to post an audio or video file as a voice comment",
+        "Adds a Translation Button to Every Comment",
+        "Asks for Confirmation Before Disliking a Comment",
+        "Asks for Confirmation Before Liking a Comment",
+        "Copies Comments Without the Commenter's Name",
+        "Disables Tooltips in the Comment Section",
+        "Enables Posting Comment Replies as a Post",
+        "Enables the Multi-Emoji Comment Bar",
+        "Voice notes in comments (all regions)",
+        "Hides the Multi-Emoji Comment Bar",
+        "Transparent comments",
+        "Raise the video when comments open"
+      ]
+    },
+    {
+      "name": "Profiles & stats",
+      "features": [
+        "Adds an Info Button to User Profiles to Check Profile Info And Save Stories",
+        "Copy profile bio",
+        "Anonymous profile viewing",
+        "Enables Fake Profile Data Changes",
+        "Enter Fake Followers Count",
+        "Enter Fake Following Count",
+        "Enter Fake Likes Count",
+        "Enable profile backgrounds",
+        "Replaces User's Nicknames with their Usernames in the Feed",
+        "Shows a Fake Verification Badge",
+        "Shows a User's Total Post Count",
+        "Shows Exact Date and Time for Last Active Status",
+        "Shows the Like Count on Posts",
+        "Shows the Post's Upload Time in FYP",
+        "Shows the Upload Date on Posts",
+        "Shows the Upload Region Flag Beside Username"
+      ]
+    },
+    {
+      "name": "DMs & chats",
+      "features": [
+        "Inbox mark all as read",
+        "Asks for Confirmation Before Making Calls in Chats",
+        "disable automatic gif recommendations while typing",
+        "Disables the Typing Indicator",
+        "Deleted message indicators",
+        "Upload custom voice messages",
+        "Voice messages in DMs (region-based)",
+        "Enables Streaks with Friends",
+        "Hide report button in DMs",
+        "Hide call button in DMs",
+        "Anonymous activity status",
+        "Mark as read on reply",
+        "View DMs anonymously",
+        "Removes the 'Add to Favorites' Star Button in Chats",
+        "Shows your Current Streak Information when Tapping on the Streak Fire",
+        "Keep deleted messages"
+      ]
+    },
+    {
+      "name": "Privacy & security",
+      "features": [
+        "Adds an App-Lock when TikTok is Launched",
+        "Disables Screen Recording Detection in Chats",
+        "Disables Screenshot Detection in Chats",
+        "Disables Survey Questions in the Feed",
+        "Disable sensitive content warnings",
+        "Disable TikTok warnings",
+        "Hide dangerous-action warnings"
+      ]
+    },
+    {
+      "name": "Playback",
+      "features": [
+        "Adds 3.0× to the long-press speed panel",
+        "Automatically enters PiP when leaving the app",
+        "Enables Automatic Video Scrolling",
+        "Enables the Background Play of Audio",
+        "Keeps Picture in Picture ready every time you leave TikTok, no need to switch it on again",
+        "Keeps playing audio when the screen turns off",
+        "Next videos open at the last chosen speed",
+        "Persistent clear display",
+        "Show Play in Native Player Option",
+        "Speed, remember speed, 3x and audio only with the screen off",
+        "Stop playback when a post ends"
+      ]
+    },
+    {
+      "name": "Confirmations",
+      "features": [
+        "Asks for Confirmation Before Adding a Video to Favorites",
+        "Asks for Confirmation Before Following a User",
+        "Asks for Confirmation Before Liking a Post",
+        "Asks for Confirmation Before Reposting a Video",
+        "Asks for Confirmation Before Using Quick Share"
+      ]
+    },
+    {
+      "name": "Region & system",
+      "features": [
+        "Auto-fetch and update translations",
+        "Clear all TikTok data and keychains",
+        "Clears your Search History Every 60 Seconds",
+        "Daily update checks",
+        "Detailed device info in TikTok settings",
+        "Bypass Russia ban (no VPN)",
+        "Enables Follower List Search Even if User has Over 5K Followers",
+        "FOR DEVELOPERS ONLY, DO NOT TOUCH IF YOU DON'T KNOW WHAT FLEX IS!",
+        "Full region mode for unsupported regions",
+        "Import, export, and reset RX settings",
+        "Instant settings language change",
+        "Localization support (13 languages)",
+        "Full region mode (advanced)",
+        "Open TikTok links in-app",
+        "Region changing with a full region list",
+        "Reset all settings to defaults",
+        "RXTikTok IPA update checker",
+        "Save and restore configuration from the Keychain",
+        "Shows All Hidden Settings Tabs [BETA]"
+      ]
+    },
+    {
+      "name": "Interface & personalization",
+      "features": [
+        "Accent color override",
+        "Always Opens Links in Safari Instead of the In-App Browser",
+        "Animate the glass selection pill before switching tabs",
+        "Custom font size",
+        "Enable TikTok's iOS 26 Liquid Glass A/B tests",
+        "Floating Liquid Glass tab bar pill on iOS 26",
+        "Liquid Glass on recommend cards, UG feed cards, and compact screens",
+        "Liquid Glass on shop cards, live prompts, and surveys",
+        "Liquid Glass story bottom blur/placeholder and studio editor adaptations",
+        "Liquid Glass style for buttons, menus, and feed action controls",
+        "Liquid Glass style for sheets, dialogs, modals, popovers, and intro panels",
+        "Liquid Glass style for toasts, floating notices, and interactive in-app pushes",
+        "Enable OLED keyboard (dark theme)",
+        "Replaces TikTok's fonts with the one picked below",
+        "Show icons only inside the Liquid Glass tab bar",
+        "Shrink the Liquid Glass tab bar while scrolling"
+      ]
+    }
+  ]
+}
