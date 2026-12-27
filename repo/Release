@@ -6,7 +6,7 @@ Codename: ios
 Architectures: iphoneos-arm iphoneos-arm64
 Components: main
 Description: RXTikTok tweak repository - rootful and rootless packages
-Date: Thu, 03 Dec 2026 09:02:54 GMT
+Date: Sun, 27 Dec 2026 18:29:23 GMT
 MD5Sum:
  c52b7ac0369a5cea0e8135964f7987d1 19172 Packages
  c8c77450b3fdac702068356cc9130209 3843 Packages.gz

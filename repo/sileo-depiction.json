@@ -18,7 +18,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Version",
-          "text": "2.1.1"
+          "text": "2.2.2"
         },
         {
           "class": "DepictionTableTextView",
@@ -36,6 +36,29 @@
       "class": "DepictionStackView",
       "tabname": "Changelog",
       "views": [
+        {
+          "class": "DepictionLayerView",
+          "views": [
+            {
+              "class": "DepictionLabelView",
+              "text": "2.2.2",
+              "fontWeight": "bold",
+              "fontSize": 16
+            },
+            {
+              "class": "DepictionLabelView",
+              "text": "December 27, 2026",
+              "fontWeight": "semibold",
+              "fontSize": 16,
+              "textColor": "#696969",
+              "alignment": 2
+            }
+          ]
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**Added**\n- Daily streak check-ins\n- Streak reply choices\n- Custom text replies\n- Saved sticker replies\n- Per-chat streak controls\n- Mute streak chats\n- Group chat streaks\n- Streak confirmation alert\n- Check At-Risk Streaks\n- Send to All Chats\n- Download button in the comment sticker preview panel\n- Reset Today's Lock\n- Daily limit by videos\n- Daily limit by minutes\n- Feed limit break screen\n- 7-day usage chart\n- Snooze by minutes\n- Snooze by posts\n- Snooze button toggle\n- Reset Today's Usage\n- Face ID chat lock\n- Lock selected or all chats\n- Discreet message previews\n- Chat auto re-lock\n- Lock Saved videos tab\n- Lock Liked videos tab\n- Lock Private videos tab\n- Profile tabs auto re-lock\n- iPhone Duo foldable support\n- Layout presets\n- Floating Glass Tabs\n- Right-Side Tab Rail\n- Full-Width Layout\n- Rail bottom spacing fix\n- Adaptive Fold Layout\n- Fold Video Crop experiment\n- Duo layout diagnostics\n- Voice editor waveform trim\n- Voice editor speed control\n- Voice editor fade in/out\n- Voice effects\n- Preview before sending\n- Searchable Settings menu\n- Toggle from search results\n- Anonymous Seen per-chat rules\n- Chat eye quick menu\n- Always Mark Seen per chat\n- Auto-Save per-creator rules\n- Exclude creators from Auto-Save\n- Confirm Pull to Refresh (Feed)\n- Confirm Pull to Refresh (Inbox)\n- Confirm Double-Tap Home Refresh\n- More Hashtags Per Post\n- Restore Spinning Music Disc\n- Remember Photo Position\n- Full-Screen Comment Button\n- Animated Comment Dislike\n\n**Fixed**\n- Russian license screen detection\n- Block Movie Ads switch\n- Block Shop Posts switch\n- Tab bar hiding spacing\n- Liquid Glass pill centering\n- Inbox/Friends tab detection\n- Locally seen stories persist\n- Story view report leaks\n- Custom story ring updates\n- Seen grey rings untouched\n- Mirrored RTL alerts (iOS 26+)\n- Hide Elements (eye) button not tappable in iPhone Duo layouts\n\n**Changed**\n- Dedicated Export & Import screens\n- Export All Settings (.plist)\n- Settings backup to Keychain\n- Story Archives .zip backup\n- Backup progress indicator\n- Merge or replace stories\n- Settings sliders use Accent Color"
+        },
         {
           "class": "DepictionLayerView",
           "views": [
